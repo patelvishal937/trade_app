@@ -21,24 +21,47 @@ class TradingColors extends ThemeExtension<TradingColors> {
   final Color divider;
 
   static const dark = TradingColors(
-    gain: Color(0xFF26C281),
-    loss: Color(0xFFF0524F),
-    neutral: Color(0xFF8A8F98),
-    gainFlash: Color(0x2E26C281),
-    lossFlash: Color(0x2EF0524F),
-    surfaceRaised: Color(0xFF1D2026),
-    divider: Color(0xFF262A31),
+    gain: Color(0xFF8FD69A),
+    loss: Color(0xFFF2877B),
+    neutral: Color(0xFF8E9796),
+    gainFlash: Color(0x298FD69A),
+    lossFlash: Color(0x29F2877B),
+    surfaceRaised: Color(0xFF151D1E),
+    divider: Color(0xFF1F2829),
   );
 
   static const light = TradingColors(
-    gain: Color(0xFF0F8A5F),
-    loss: Color(0xFFC62828),
-    neutral: Color(0xFF5F6670),
-    gainFlash: Color(0x1F0F8A5F),
-    lossFlash: Color(0x1FC62828),
+    gain: Color(0xFF2F8F4E),
+    loss: Color(0xFFC4473A),
+    neutral: Color(0xFF6B7372),
+    gainFlash: Color(0x222F8F4E),
+    lossFlash: Color(0x22C4473A),
     surfaceRaised: Color(0xFFFFFFFF),
-    divider: Color(0xFFE3E5E8),
+    divider: Color(0xFFE3E7E6),
   );
+
+  static const List<Color> heroGradient = [Color(0xFF9AAE96), Color(0xFF465544), Color(0xFF111819), Color(0xFF0B1011)];
+
+  static const List<Color> palette = [
+    Color(0xFF9FD3A3),
+    Color(0xFF9DB4D8),
+    Color(0xFFC79BC9),
+    Color(0xFFE7C389),
+    Color(0xFFE79A8E),
+    Color(0xFF8CCFCB),
+    Color(0xFFC6D68A),
+    Color(0xFFE3A97A),
+    Color(0xFFA6A8E6),
+    Color(0xFFD9CF8A),
+  ];
+
+  static Color colorFor(String symbol) {
+    var hash = 0;
+    for (final unit in symbol.codeUnits) {
+      hash = (hash * 31 + unit) & 0x7fffffff;
+    }
+    return palette[hash % palette.length];
+  }
 
   Color forSign(int sign) => sign > 0 ? gain : (sign < 0 ? loss : neutral);
 

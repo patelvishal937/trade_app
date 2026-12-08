@@ -21,7 +21,7 @@ void main() {
     await app.settle(tester);
 
     expect(find.text('₹51,000.00'), findsWidgets);
-    expect(find.text('▲ +₹750.00 (+1.49%)'), findsOneWidget);
+    expect(find.text('₹750.00 (1.49%)'), findsOneWidget);
     expect(find.text('TCS'), findsOneWidget);
     expect(find.text('INFY'), findsOneWidget);
 

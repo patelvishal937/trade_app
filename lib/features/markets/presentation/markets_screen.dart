@@ -9,6 +9,7 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../market/application/feed_config.dart';
 import '../../../market/data/stock_catalog.dart';
 import '../../../market/presentation/quote_row.dart';
+import 'market_widgets.dart';
 
 class MarketsScreen extends StatelessWidget {
   const MarketsScreen({super.key});
@@ -18,13 +19,30 @@ class MarketsScreen extends StatelessWidget {
     const stocks = StockCatalog.stocks;
     return Scaffold(
       appBar: AppBar(title: const Text('Markets'), actions: const [FeedStatusChip(), SettingsAction()]),
-      body: ListView.separated(
-        itemCount: stocks.length,
-        separatorBuilder: (_, _) => const Divider(height: 1, indent: AppDimens.gutter),
-        itemBuilder: (context, index) {
-          final symbol = stocks[index].symbol;
-          return QuoteRow(key: ValueKey(symbol), symbol: symbol, onTap: () => openTicket(context, symbol));
-        },
+      body: CustomScrollView(
+        slivers: [
+          const SliverToBoxAdapter(child: MarketIndexCard()),
+          const SliverToBoxAdapter(child: SectionHeader(title: 'Top movers')),
+          const SliverToBoxAdapter(child: TopMovers()),
+          SliverToBoxAdapter(
+            child: SectionHeader(
+              title: 'All stocks',
+              trailing: Text(
+                '${stocks.length} NSE',
+                style: AppTextStyles.caption.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+              ),
+            ),
+          ),
+          SliverList.separated(
+            itemCount: stocks.length,
+            separatorBuilder: (_, _) => const Divider(height: 1, indent: 72),
+            itemBuilder: (context, index) {
+              final symbol = stocks[index].symbol;
+              return QuoteRow(key: ValueKey(symbol), symbol: symbol, onTap: () => openTicket(context, symbol));
+            },
+          ),
+          const SliverToBoxAdapter(child: SizedBox(height: AppDimens.gutter)),
+        ],
       ),
     );
   }

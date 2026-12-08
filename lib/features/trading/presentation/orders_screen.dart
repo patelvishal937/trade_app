@@ -8,6 +8,9 @@ import '../../../core/routing/routes.dart';
 import '../../../core/settings/settings_action.dart';
 import '../../../core/theme/app_dimens.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../../core/widgets/price_text.dart';
+import '../../../core/widgets/symbol_avatar.dart';
+import '../../markets/presentation/market_widgets.dart';
 import '../../../core/theme/trading_colors.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/empty_state.dart';
@@ -42,7 +45,7 @@ class OrdersScreen extends ConsumerWidget {
                 }
                 return ListView.separated(
                   itemCount: orders.length,
-                  separatorBuilder: (_, _) => const Divider(height: 1, indent: AppDimens.gutter),
+                  separatorBuilder: (_, _) => const Divider(height: 1, indent: 72),
                   itemBuilder: (context, index) => _OrderRow(order: orders[index]),
                 );
               },
@@ -62,17 +65,31 @@ class _BalanceBanner extends ConsumerWidget {
     final balance = ref.watch(balanceProvider).value;
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.all(AppDimens.gutter),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
+      padding: const EdgeInsets.fromLTRB(AppDimens.gutter, AppDimens.gapSmall, AppDimens.gutter, AppDimens.gap),
+      child: HeroGlow(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
               'Cash balance',
-              style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w500,
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+              ),
             ),
-          ),
-          Text(balance == null ? '—' : MoneyFormat.rupees(balance), style: AppTextStyles.figureLarge),
-        ],
+            const SizedBox(height: 10),
+            if (balance == null)
+              Text('—', style: AppTextStyles.display.copyWith(color: theme.colorScheme.onSurface))
+            else
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: PriceText(balance, style: AppTextStyles.display.copyWith(color: theme.colorScheme.onSurface)),
+              ),
+            const SizedBox(height: 6),
+            Text('Available to trade', style: AppTextStyles.change.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          ],
+        ),
       ),
     );
   }
@@ -99,26 +116,40 @@ class _OrderRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: AppDimens.gutter),
         child: Row(
           children: [
-            Container(
-              width: 44,
-              padding: const EdgeInsets.symmetric(vertical: AppDimens.gapSmall),
-              decoration: BoxDecoration(
-                color: sideColor.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(AppDimens.radiusSmall),
-              ),
-              child: Text(
-                order.side.label.toUpperCase(),
-                textAlign: TextAlign.center,
-                style: theme.textTheme.labelSmall?.copyWith(color: sideColor, fontWeight: FontWeight.w600),
-              ),
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                SymbolAvatar(symbol: order.symbol, size: 42),
+                Positioned(
+                  right: -4,
+                  bottom: -4,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                    decoration: BoxDecoration(
+                      color: sideColor,
+                      borderRadius: BorderRadius.circular(6),
+                      border: Border.all(color: theme.scaffoldBackgroundColor, width: 2),
+                    ),
+                    child: Text(
+                      order.side.label.toUpperCase(),
+                      style: const TextStyle(fontSize: 8, fontWeight: FontWeight.w800, color: Colors.black),
+                    ),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(width: AppDimens.gutter - AppDimens.gapSmall),
+            const SizedBox(width: 14),
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(order.symbol, style: AppTextStyles.symbol.copyWith(color: theme.colorScheme.onSurface)),
+                  Text(
+                    '${order.side == OrderSide.buy ? 'Bought' : 'Sold'} ${order.symbol}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.symbol.copyWith(color: theme.colorScheme.onSurface),
+                  ),
                   const SizedBox(height: AppDimens.gapSmall),
                   Text(
                     '${MoneyFormat.quantity(order.quantity)} × ${MoneyFormat.amount(order.price)} · ${_time.format(order.createdAt)}',
@@ -129,6 +160,7 @@ class _OrderRow extends StatelessWidget {
                 ],
               ),
             ),
+            const SizedBox(width: AppDimens.gap),
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.end,

@@ -69,7 +69,6 @@ class _WatchlistsScreenState extends ConsumerState<WatchlistsScreen> {
           return Column(
             children: [
               _WatchlistChips(lists: lists, selectedId: selected.id),
-              const Divider(height: 1),
               Expanded(
                 child: _WatchlistBody(watchlist: selected, editing: editing),
               ),
@@ -104,7 +103,7 @@ class _WatchlistChips extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return SizedBox(
-      height: 56,
+      height: 60,
       child: ListView(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: AppDimens.gutter, vertical: AppDimens.gap),
@@ -139,7 +138,8 @@ class _EditBar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.tradingColors;
     return Material(
-      color: Theme.of(context).colorScheme.surfaceContainer,
+      color: Theme.of(context).colorScheme.surface,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       child: SafeArea(
         top: false,
         child: Padding(
@@ -159,7 +159,7 @@ class _EditBar extends ConsumerWidget {
                   key: const ValueKey('delete-watchlist'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: colors.loss,
-                    side: BorderSide(color: colors.loss),
+                    backgroundColor: colors.loss.withValues(alpha: 0.12),
                   ),
                   icon: const Icon(Icons.delete_outline),
                   label: const Text('Delete list'),
@@ -281,6 +281,7 @@ class _DismissibleRow extends ConsumerWidget {
         color: theme.scaffoldBackgroundColor,
         child: QuoteRow(
           symbol: symbol,
+          showSparkline: false,
           onTap: editing ? null : () => openTicket(context, symbol),
           leading: Row(
             mainAxisSize: MainAxisSize.min,

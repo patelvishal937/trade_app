@@ -13,6 +13,7 @@ class ChangeText extends StatelessWidget {
     this.style = AppTextStyles.change,
     this.showCurrency = false,
     this.textAlign = TextAlign.end,
+    this.showGlyph = true,
   });
 
   final Money change;
@@ -20,11 +21,12 @@ class ChangeText extends StatelessWidget {
   final TextStyle style;
   final bool showCurrency;
   final TextAlign textAlign;
+  final bool showGlyph;
 
   @override
   Widget build(BuildContext context) {
     final sign = change.paise.sign;
-    final glyph = sign > 0 ? '▲ ' : (sign < 0 ? '▼ ' : '');
+    final glyph = !showGlyph ? '' : (sign > 0 ? '▲ ' : (sign < 0 ? '▼ ' : ''));
     final amount = showCurrency ? MoneyFormat.signedRupees(change) : MoneyFormat.signedAmount(change);
     return Text(
       '$glyph$amount (${MoneyFormat.signedPercent(basisPoints)})',
