@@ -34,10 +34,7 @@ abstract final class AppTheme {
     required Color primary,
     required TradingColors trading,
   }) {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: primary,
-      brightness: brightness,
-    ).copyWith(
+    final scheme = ColorScheme.fromSeed(seedColor: primary, brightness: brightness).copyWith(
       primary: primary,
       onPrimary: Colors.white,
       surface: surface,

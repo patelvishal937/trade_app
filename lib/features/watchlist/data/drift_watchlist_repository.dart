@@ -48,22 +48,23 @@ class DriftWatchlistRepository implements WatchlistRepository {
 
   @override
   Future<Result<Watchlist>> create(String name) => guarded(() async {
-        final id = await _db.into(_db.watchlists).insert(
-              WatchlistsCompanion.insert(name: name, nameKey: WatchlistName.keyOf(name), createdAt: _clock()),
-            );
-        return Watchlist(id: id, name: name, symbols: const []);
-      });
+    final id = await _db
+        .into(_db.watchlists)
+        .insert(WatchlistsCompanion.insert(name: name, nameKey: WatchlistName.keyOf(name), createdAt: _clock()));
+    return Watchlist(id: id, name: name, symbols: const []);
+  });
 
   @override
   Future<Result<void>> rename(int id, String name) => guarded(() async {
-        await (_db.update(_db.watchlists)..where((w) => w.id.equals(id)))
-            .write(WatchlistsCompanion(name: Value(name), nameKey: Value(WatchlistName.keyOf(name))));
-      });
+    await (_db.update(_db.watchlists)..where((w) => w.id.equals(id))).write(
+      WatchlistsCompanion(name: Value(name), nameKey: Value(WatchlistName.keyOf(name))),
+    );
+  });
 
   @override
   Future<Result<void>> delete(int id) => guarded(() async {
-        await (_db.delete(_db.watchlists)..where((w) => w.id.equals(id))).go();
-      });
+    await (_db.delete(_db.watchlists)..where((w) => w.id.equals(id))).go();
+  });
 
   @override
   Future<Result<void>> addSymbol(int watchlistId, String symbol) async {
@@ -71,12 +72,15 @@ class DriftWatchlistRepository implements WatchlistRepository {
     return guarded(() async {
       final items = _db.watchlistItems;
       final maxPosition = items.position.max();
-      final last = await (_db.selectOnly(items)
-            ..addColumns([maxPosition])
-            ..where(items.watchlistId.equals(watchlistId)))
-          .map((row) => row.read(maxPosition))
-          .getSingle();
-      await _db.into(items).insert(
+      final last =
+          await (_db.selectOnly(items)
+                ..addColumns([maxPosition])
+                ..where(items.watchlistId.equals(watchlistId)))
+              .map((row) => row.read(maxPosition))
+              .getSingle();
+      await _db
+          .into(items)
+          .insert(
             WatchlistItemsCompanion.insert(watchlistId: watchlistId, symbol: symbol, position: (last ?? -1) + 1),
             mode: InsertMode.insertOrIgnore,
           );
@@ -85,19 +89,19 @@ class DriftWatchlistRepository implements WatchlistRepository {
 
   @override
   Future<Result<void>> removeSymbol(int watchlistId, String symbol) => guarded(() async {
-        await (_db.delete(_db.watchlistItems)
-              ..where((i) => i.watchlistId.equals(watchlistId) & i.symbol.equals(symbol)))
-            .go();
-      });
+    await (_db.delete(
+      _db.watchlistItems,
+    )..where((i) => i.watchlistId.equals(watchlistId) & i.symbol.equals(symbol))).go();
+  });
 
   @override
   Future<Result<void>> reorder(int watchlistId, List<String> orderedSymbols) => guarded(() async {
-        await _db.transaction(() async {
-          for (var position = 0; position < orderedSymbols.length; position++) {
-            await (_db.update(_db.watchlistItems)
-                  ..where((i) => i.watchlistId.equals(watchlistId) & i.symbol.equals(orderedSymbols[position])))
-                .write(WatchlistItemsCompanion(position: Value(position)));
-          }
-        });
-      });
+    await _db.transaction(() async {
+      for (var position = 0; position < orderedSymbols.length; position++) {
+        await (_db.update(_db.watchlistItems)
+              ..where((i) => i.watchlistId.equals(watchlistId) & i.symbol.equals(orderedSymbols[position])))
+            .write(WatchlistItemsCompanion(position: Value(position)));
+      }
+    });
+  });
 }

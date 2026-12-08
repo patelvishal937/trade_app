@@ -29,8 +29,9 @@ class DriftTradeLedger implements TradeLedger {
 
   Future<Result<ExecutedOrder>> _apply(OrderRequest request, Money price) async {
     final walletRow = await (_db.select(_db.wallet)..where((w) => w.id.equals(1))).getSingle();
-    final holdingRow =
-        await (_db.select(_db.holdings)..where((h) => h.symbol.equals(request.symbol))).getSingleOrNull();
+    final holdingRow = await (_db.select(
+      _db.holdings,
+    )..where((h) => h.symbol.equals(request.symbol))).getSingleOrNull();
 
     final balance = Money.paise(walletRow.balancePaise);
     final held = holdingRow?.quantity ?? 0;
@@ -55,7 +56,9 @@ class DriftTradeLedger implements TradeLedger {
       case OrderSide.buy:
         balanceAfter = balance - value;
         heldAfter = held + request.quantity;
-        await _db.into(_db.holdings).insertOnConflictUpdate(
+        await _db
+            .into(_db.holdings)
+            .insertOnConflictUpdate(
               HoldingsCompanion.insert(
                 symbol: request.symbol,
                 quantity: heldAfter,
@@ -78,11 +81,14 @@ class DriftTradeLedger implements TradeLedger {
         }
     }
 
-    await (_db.update(_db.wallet)..where((w) => w.id.equals(1)))
-        .write(WalletCompanion(balancePaise: Value(balanceAfter.paise)));
+    await (_db.update(
+      _db.wallet,
+    )..where((w) => w.id.equals(1))).write(WalletCompanion(balancePaise: Value(balanceAfter.paise)));
 
     final createdAt = _clock();
-    final id = await _db.into(_db.orders).insert(
+    final id = await _db
+        .into(_db.orders)
+        .insert(
           OrdersCompanion.insert(
             symbol: request.symbol,
             side: request.side.name,

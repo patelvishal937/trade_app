@@ -10,8 +10,7 @@ class DriftWalletRepository implements WalletRepository {
 
   final AppDatabase _db;
 
-  SimpleSelectStatement<$WalletTable, WalletRow> get _query =>
-      _db.select(_db.wallet)..where((w) => w.id.equals(1));
+  SimpleSelectStatement<$WalletTable, WalletRow> get _query => _db.select(_db.wallet)..where((w) => w.id.equals(1));
 
   @override
   Stream<Money> watchBalance() => _query.watchSingle().map((row) => Money.paise(row.balancePaise));
@@ -33,13 +32,13 @@ class DriftOrderRepository implements OrderRepository {
   }
 
   static Order _toOrder(OrderRow row) => Order(
-        id: row.id,
-        symbol: row.symbol,
-        side: OrderSide.parse(row.side),
-        quantity: row.quantity,
-        price: Money.paise(row.pricePaise),
-        value: Money.paise(row.valuePaise),
-        realisedPnl: row.realisedPnlPaise == null ? null : Money.paise(row.realisedPnlPaise!),
-        createdAt: row.createdAt,
-      );
+    id: row.id,
+    symbol: row.symbol,
+    side: OrderSide.parse(row.side),
+    quantity: row.quantity,
+    price: Money.paise(row.pricePaise),
+    value: Money.paise(row.valuePaise),
+    realisedPnl: row.realisedPnlPaise == null ? null : Money.paise(row.realisedPnlPaise!),
+    createdAt: row.createdAt,
+  );
 }

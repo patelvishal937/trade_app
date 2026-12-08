@@ -17,13 +17,13 @@ class MockMarketDataSource implements MarketDataSource {
     Random? random,
     double ticksPerSecondPerSymbol = defaultRate,
     DateTime Function()? clock,
-  })  : _random = random ?? Random(),
-        _clock = clock ?? DateTime.now,
-        _rate = _clampRate(ticksPerSecondPerSymbol),
-        _symbols = previousClose.keys.toList(growable: false),
-        _prices = Map.of(previousClose),
-        _low = {for (final e in previousClose.entries) e.key: _floorToTick(_percentOf(e.value, 80))},
-        _high = {for (final e in previousClose.entries) e.key: _floorToTick(_percentOf(e.value, 120))};
+  }) : _random = random ?? Random(),
+       _clock = clock ?? DateTime.now,
+       _rate = _clampRate(ticksPerSecondPerSymbol),
+       _symbols = previousClose.keys.toList(growable: false),
+       _prices = Map.of(previousClose),
+       _low = {for (final e in previousClose.entries) e.key: _floorToTick(_percentOf(e.value, 80))},
+       _high = {for (final e in previousClose.entries) e.key: _floorToTick(_percentOf(e.value, 120))};
 
   static const double defaultRate = 2;
   static const double minRate = 0.5;

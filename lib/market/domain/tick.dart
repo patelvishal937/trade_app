@@ -9,8 +9,7 @@ final class Tick {
   final DateTime at;
 
   @override
-  bool operator ==(Object other) =>
-      other is Tick && other.symbol == symbol && other.price == price && other.at == at;
+  bool operator ==(Object other) => other is Tick && other.symbol == symbol && other.price == price && other.at == at;
 
   @override
   int get hashCode => Object.hash(symbol, price, at);

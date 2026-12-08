@@ -14,18 +14,10 @@ abstract final class AppTextStyles {
   );
 
   /// Change and change % under a price.
-  static const TextStyle change = TextStyle(
-    fontFamily: monoFamily,
-    fontSize: 12,
-    height: 1.2,
-  );
+  static const TextStyle change = TextStyle(fontFamily: monoFamily, fontSize: 12, height: 1.2);
 
   /// Values in tables such as quantity or average cost.
-  static const TextStyle figure = TextStyle(
-    fontFamily: monoFamily,
-    fontSize: 14,
-    height: 1.2,
-  );
+  static const TextStyle figure = TextStyle(fontFamily: monoFamily, fontSize: 14, height: 1.2);
 
   /// Large totals such as the portfolio value.
   static const TextStyle figureLarge = TextStyle(
@@ -36,15 +28,8 @@ abstract final class AppTextStyles {
   );
 
   /// Stock symbol in a row.
-  static const TextStyle symbol = TextStyle(
-    fontSize: 16,
-    fontWeight: FontWeight.w500,
-    height: 1.2,
-  );
+  static const TextStyle symbol = TextStyle(fontSize: 16, fontWeight: FontWeight.w500, height: 1.2);
 
   /// Company name under a symbol.
-  static const TextStyle caption = TextStyle(
-    fontSize: 12,
-    height: 1.2,
-  );
+  static const TextStyle caption = TextStyle(fontSize: 12, height: 1.2);
 }

@@ -20,10 +20,10 @@ class PlaceOrder {
     required WalletRepository wallet,
     required HoldingsRepository holdings,
     required CurrentPrice currentPrice,
-  })  : _ledger = ledger,
-        _wallet = wallet,
-        _holdings = holdings,
-        _currentPrice = currentPrice;
+  }) : _ledger = ledger,
+       _wallet = wallet,
+       _holdings = holdings,
+       _currentPrice = currentPrice;
 
   final TradeLedger _ledger;
   final WalletRepository _wallet;

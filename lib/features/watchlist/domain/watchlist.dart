@@ -3,7 +3,7 @@ import 'package:collection/collection.dart';
 /// A named, ordered list of symbols.
 final class Watchlist {
   Watchlist({required this.id, required this.name, required List<String> symbols})
-      : symbols = List.unmodifiable(symbols);
+    : symbols = List.unmodifiable(symbols);
 
   final int id;
   final String name;
