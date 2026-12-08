@@ -25,15 +25,12 @@ void main() {
     });
 
     test('dividedBy rounds half up to the paisa', () {
-      // ₹100.00 / 3 = 33.333… → ₹33.33
       expect(Money.rupees('100').dividedBy(3), Money.rupees('33.33'));
-      // ₹0.05 / 2 = 2.5 paise → 3 paise
       expect(const Money.paise(5).dividedBy(2), const Money.paise(3));
       expect(const Money.paise(-5).dividedBy(2), const Money.paise(-3));
     });
 
     test('proportion releases a share of cost', () {
-      // invested ₹1000 for 3 shares, selling 1 → ₹333.33
       expect(Money.rupees('1000').proportion(1, 3), Money.rupees('333.33'));
     });
   });

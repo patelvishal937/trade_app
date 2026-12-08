@@ -9,7 +9,6 @@ import 'router.dart';
 class TradeApp extends ConsumerStatefulWidget {
   const TradeApp({super.key, this.initialLocation});
 
-  /// Where the app opens; tests start on a specific screen.
   final String? initialLocation;
 
   @override
@@ -17,7 +16,6 @@ class TradeApp extends ConsumerStatefulWidget {
 }
 
 class _TradeAppState extends ConsumerState<TradeApp> {
-  // Created once, so theme changes do not reset navigation.
   late final GoRouter _router = widget.initialLocation == null
       ? buildRouter()
       : buildRouter(initialLocation: widget.initialLocation!);

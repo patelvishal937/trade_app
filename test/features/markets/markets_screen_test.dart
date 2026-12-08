@@ -10,9 +10,9 @@ void main() {
     final app = await TestApp.pump(tester, at: '/markets');
 
     for (final stock in StockCatalog.stocks) {
-      expect(find.text(stock.symbol), findsWidgets); // ITC is also its company name
+      expect(find.text(stock.symbol), findsWidgets);
     }
-    expect(find.text('4,100.00'), findsOneWidget); // TCS previous close
+    expect(find.text('4,100.00'), findsOneWidget);
 
     app.feed.emit(Tick(symbol: 'TCS', price: Money.rupees('4141'), at: DateTime(2026)));
     await app.settle(tester);

@@ -10,8 +10,6 @@ final settingsRepositoryProvider = Provider<SettingsRepository>(
   (ref) => SettingsRepository(ref.watch(databaseProvider)),
 );
 
-/// The theme mode saved on disk, read in `main()` before the first frame so
-/// the app never flashes the wrong theme at startup.
 final initialThemeModeProvider = Provider<ThemeMode>((ref) => ThemeMode.system);
 
 class ThemeModeNotifier extends Notifier<ThemeMode> {
@@ -28,7 +26,6 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
     try {
       await ref.read(settingsRepositoryProvider).write(SettingsRepository.themeModeKey, mode.name);
     } on Exception catch (error) {
-      // The choice still applies for this session; it just won't survive a restart.
       debugPrint('Could not save theme mode: $error');
     }
   }
@@ -36,6 +33,5 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
 
 final themeModeProvider = NotifierProvider<ThemeModeNotifier, ThemeMode>(ThemeModeNotifier.new);
 
-/// Parses a stored theme mode name, defaulting to [ThemeMode.system].
 ThemeMode parseThemeMode(String? name) =>
     ThemeMode.values.firstWhere((mode) => mode.name == name, orElse: () => ThemeMode.system);

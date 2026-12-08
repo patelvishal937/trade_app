@@ -1,9 +1,5 @@
 import '../../../core/money/money.dart';
 
-/// Shares of one symbol currently held.
-///
-/// Stores total [invested] money rather than an average price, so repeated
-/// buys never accumulate rounding error. Average cost is derived on demand.
 final class Holding {
   const Holding({required this.symbol, required this.quantity, required this.invested});
 
@@ -11,7 +7,6 @@ final class Holding {
   final int quantity;
   final Money invested;
 
-  /// Average cost per share, rounded to the paisa for display.
   Money get averageCost => invested.dividedBy(quantity);
 
   @override

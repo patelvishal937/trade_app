@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:trade_app/market/domain/market_data_source.dart';
 import 'package:trade_app/market/domain/tick.dart';
 
-/// A market feed that emits only what a test tells it to.
 class FakeMarketDataSource implements MarketDataSource {
   final StreamController<Tick> _controller = StreamController<Tick>.broadcast(sync: true);
   bool _running = false;

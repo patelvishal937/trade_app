@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 
 import '../routing/routes.dart';
 
-/// The gear button every tab puts in its app bar.
 class SettingsAction extends StatelessWidget {
   const SettingsAction({super.key});
 

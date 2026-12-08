@@ -12,8 +12,6 @@ import '../features/watchlist/presentation/watchlists_screen.dart';
 import '../market/data/stock_catalog.dart';
 import 'home_shell.dart';
 
-/// Builds the app's routes: four tabs in a shell, with the ticket,
-/// confirmation and settings pushed full screen above them.
 GoRouter buildRouter({String initialLocation = Routes.markets}) {
   return GoRouter(
     initialLocation: initialLocation,
@@ -45,8 +43,6 @@ GoRouter buildRouter({String initialLocation = Routes.markets}) {
       ),
       GoRoute(
         path: Routes.confirmation,
-        // The confirmation needs the executed order; without it (for example
-        // after a restart restores the URL) there is nothing to confirm.
         redirect: (_, state) => state.extra is ExecutedOrder ? null : Routes.orders,
         builder: (_, state) => OrderConfirmationScreen(executed: state.extra! as ExecutedOrder),
       ),

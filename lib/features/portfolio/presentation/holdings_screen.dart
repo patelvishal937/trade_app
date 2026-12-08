@@ -14,11 +14,6 @@ import '../../../core/widgets/empty_state.dart';
 import '../application/portfolio_providers.dart';
 import '../domain/holdings_sort.dart';
 
-/// Holdings with live P&L, a summary that equals the sum of the rows, and a
-/// sort menu.
-///
-/// The list watches only the row order; each row watches its own line and
-/// the summary watches only the totals.
 class HoldingsScreen extends ConsumerWidget {
   const HoldingsScreen({super.key});
 

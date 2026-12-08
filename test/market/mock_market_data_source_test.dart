@@ -51,7 +51,7 @@ void main() {
     final source = build()..setTickRate(100);
     expect(source.ticksPerSecondPerSymbol, MockMarketDataSource.maxRate);
 
-    source.setTickRate(5); // 50 ticks/sec overall
+    source.setTickRate(5);
     var count = 0;
     final sub = source.ticks.listen((_) => count++);
     source.start();

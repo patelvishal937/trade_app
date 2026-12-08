@@ -6,14 +6,8 @@ import 'order.dart';
 import 'order_validator.dart';
 import 'trading_repositories.dart';
 
-/// Returns the last traded price of a symbol right now, or `null` if the
-/// market has no price for it.
 typedef CurrentPrice = Money? Function(String symbol);
 
-/// Places a market order at the LTP of the moment it is called.
-///
-/// A use case because it carries the rules of trading and coordinates the
-/// price feed, the wallet, holdings and the ledger.
 class PlaceOrder {
   PlaceOrder({
     required TradeLedger ledger,
@@ -44,7 +38,6 @@ class PlaceOrder {
         quantity = value;
     }
 
-    // The order executes at the price of this instant, read once.
     final price = _currentPrice(symbol);
     if (price == null) return Err(ValidationFailure('No live price for $symbol'));
 

@@ -15,19 +15,16 @@ void main() {
     await ledger.execute(const OrderRequest(symbol: 'INFY', side: OrderSide.buy, quantity: 5), Money.rupees('1850'));
     await app.settle(tester);
 
-    // A tick lands in the same frame the Holdings tab is first built.
     app.feed.emit(Tick(symbol: 'TCS', price: Money.rupees('4200'), at: DateTime(2026, 1, 1, 9)));
     await tester.tap(find.text('Holdings'));
     app.feed.emit(Tick(symbol: 'INFY', price: Money.rupees('1800'), at: DateTime(2026, 1, 1, 9, 1)));
     await app.settle(tester);
 
-    // TCS +₹1,000, INFY −₹250 → total +₹750 on ₹50,250 invested.
-    expect(find.text('₹51,000.00'), findsWidgets); // current value of the portfolio
+    expect(find.text('₹51,000.00'), findsWidgets);
     expect(find.text('▲ +₹750.00 (+1.49%)'), findsOneWidget);
     expect(find.text('TCS'), findsOneWidget);
     expect(find.text('INFY'), findsOneWidget);
 
-    // Burst of ticks while the screen is visible.
     for (var i = 1; i <= 50; i++) {
       app.feed.emit(
         Tick(symbol: i.isEven ? 'TCS' : 'INFY', price: Money.rupees('${1800 + i}'), at: DateTime(2026, 1, 1, 10, 0, i)),

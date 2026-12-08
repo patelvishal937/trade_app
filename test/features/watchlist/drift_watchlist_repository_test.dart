@@ -32,7 +32,7 @@ void main() {
     final list = (await create('Banks')).valueOrNull!;
     await repo.addSymbol(list.id, 'HDFCBANK');
     await repo.addSymbol(list.id, 'SBIN');
-    await repo.addSymbol(list.id, 'HDFCBANK'); // duplicate ignored
+    await repo.addSymbol(list.id, 'HDFCBANK');
 
     final all = await repo.getAll();
     expect(all.single.name, 'Banks');

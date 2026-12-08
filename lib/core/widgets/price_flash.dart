@@ -3,13 +3,6 @@ import 'package:flutter/material.dart';
 import '../theme/app_dimens.dart';
 import '../theme/trading_colors.dart';
 
-/// Briefly tints its background green (up) or red (down) when [version]
-/// changes, then fades back to transparent.
-///
-/// [direction] is the sign of the move: 1 up, -1 down, 0 flat (no flash).
-/// [version] identifies the update, e.g. the tick's timestamp. The child is
-/// built once and reused on every animation frame, and the tint sits in its
-/// own [RepaintBoundary] so a flash never repaints neighbouring rows.
 class PriceFlash extends StatefulWidget {
   const PriceFlash({
     super.key,
@@ -29,11 +22,7 @@ class PriceFlash extends StatefulWidget {
 }
 
 class _PriceFlashState extends State<PriceFlash> with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: AppDimens.flash,
-    value: 1, // start "finished", i.e. no tint
-  );
+  late final AnimationController _controller = AnimationController(vsync: this, duration: AppDimens.flash, value: 1);
   int _direction = 0;
 
   @override

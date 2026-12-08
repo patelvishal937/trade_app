@@ -7,10 +7,6 @@ import '../../core/money/money.dart';
 import '../domain/market_data_source.dart';
 import '../domain/tick.dart';
 
-/// Generates realistic ticks locally: a bounded random walk on ₹0.05 steps.
-///
-/// One periodic timer drives every symbol. Each fire moves one randomly
-/// chosen symbol, so the total rate is `ticksPerSecondPerSymbol × symbols`.
 class MockMarketDataSource implements MarketDataSource {
   MockMarketDataSource({
     required Map<String, Money> previousClose,
@@ -29,7 +25,6 @@ class MockMarketDataSource implements MarketDataSource {
   static const double minRate = 0.5;
   static const double maxRate = 20;
 
-  /// Largest single move, in basis points of the current price (0.3%).
   static const int maxStepBps = 30;
 
   final Random _random;
@@ -79,8 +74,6 @@ class MockMarketDataSource implements MarketDataSource {
     unawaited(_controller.close());
   }
 
-  /// Moves one random symbol by one step and emits the tick. Public for
-  /// deterministic tests driven by a seeded [Random].
   @visibleForTesting
   Tick emitNext() {
     final symbol = _symbols[_random.nextInt(_symbols.length)];
@@ -91,7 +84,6 @@ class MockMarketDataSource implements MarketDataSource {
 
     var next = Money.paise(current.paise + sign * steps * Money.tickSizePaise);
     if (next > _high[symbol]! || next < _low[symbol]!) {
-      // Bounce off the daily band instead of sticking to it.
       next = Money.paise(current.paise - sign * steps * Money.tickSizePaise);
     }
     if (next.paise < Money.tickSizePaise) next = const Money.paise(Money.tickSizePaise);

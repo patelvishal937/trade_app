@@ -10,9 +10,6 @@ void main() {
   Holding holding(String symbol, int quantity, String invested) =>
       Holding(symbol: symbol, quantity: quantity, invested: Money.rupees(invested));
 
-  // TCS: 10 @ 100 → 110: value 1,100, P&L +100
-  // INFY: 4 @ 500 → 450: value 1,800, P&L −200
-  // SBIN: 20 @ 50 → 60: value 1,200, P&L +200
   final holdings = [holding('TCS', 10, '1000'), holding('INFY', 4, '2000'), holding('SBIN', 20, '1000')];
   final prices = {'TCS': Money.rupees('110'), 'INFY': Money.rupees('450'), 'SBIN': Money.rupees('60')};
 

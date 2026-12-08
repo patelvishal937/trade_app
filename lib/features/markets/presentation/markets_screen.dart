@@ -10,7 +10,6 @@ import '../../../market/application/feed_config.dart';
 import '../../../market/data/stock_catalog.dart';
 import '../../../market/presentation/quote_row.dart';
 
-/// All ten stocks with live prices. Tap a row to trade it.
 class MarketsScreen extends StatelessWidget {
   const MarketsScreen({super.key});
 
@@ -31,7 +30,6 @@ class MarketsScreen extends StatelessWidget {
   }
 }
 
-/// "● Live · 20/s" or "Paused". Opens settings, where the feed is controlled.
 class FeedStatusChip extends ConsumerWidget {
   const FeedStatusChip({super.key});
 

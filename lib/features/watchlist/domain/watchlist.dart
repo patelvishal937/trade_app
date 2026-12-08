@@ -1,6 +1,5 @@
 import 'package:collection/collection.dart';
 
-/// A named, ordered list of symbols.
 final class Watchlist {
   Watchlist({required this.id, required this.name, required List<String> symbols})
     : symbols = List.unmodifiable(symbols);
@@ -8,7 +7,6 @@ final class Watchlist {
   final int id;
   final String name;
 
-  /// Symbols in display order.
   final List<String> symbols;
 
   bool get isEmpty => symbols.isEmpty;

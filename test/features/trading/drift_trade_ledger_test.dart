@@ -52,7 +52,6 @@ void main() {
     final holding = (await holdings.holdingOf('INFY'))!;
     expect(holding.quantity, 15);
     expect(holding.invested, Money.rupees('28000'));
-    // 28000 / 15 = 1866.666… → ₹1,866.67
     expect(holding.averageCost, Money.rupees('1866.67'));
   });
 
@@ -66,7 +65,6 @@ void main() {
     final holding = (await holdings.holdingOf('ITC'))!;
     expect(holding.quantity, 2);
     expect(holding.invested, Money.rupees('940'));
-    // 10,00,000 − 1,410 (buy 3 × 470) + 480 (sell 1 × 480)
     expect(await wallet.balance(), Money.rupees('999070'));
   });
 

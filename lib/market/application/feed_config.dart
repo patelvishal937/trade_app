@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'market_providers.dart';
 
-/// User-adjustable feed settings, shown on the settings screen.
 @immutable
 class FeedConfig {
   const FeedConfig({required this.ticksPerSecondPerSymbol, required this.running});
@@ -19,8 +18,6 @@ class FeedConfig {
   int get hashCode => Object.hash(ticksPerSecondPerSymbol, running);
 }
 
-/// Named rates offered as one-tap presets. Stress is 10 ticks/sec per symbol,
-/// 100 ticks/sec across the 10 stocks.
 enum FeedPreset {
   normal('Normal', 2),
   busy('Busy', 5),

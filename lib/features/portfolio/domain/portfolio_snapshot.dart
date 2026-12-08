@@ -2,7 +2,6 @@ import 'package:collection/collection.dart';
 
 import '../../../core/money/money.dart';
 
-/// One holding valued at the live price.
 final class HoldingLine {
   const HoldingLine({required this.symbol, required this.quantity, required this.invested, required this.ltp});
 
@@ -10,14 +9,12 @@ final class HoldingLine {
   final int quantity;
   final Money invested;
 
-  /// Last traded price used for this valuation.
   final Money ltp;
 
   Money get averageCost => invested.dividedBy(quantity);
 
   Money get currentValue => ltp.times(quantity);
 
-  /// Unrealised profit or loss.
   Money get pnl => currentValue - invested;
 
   int get pnlBps => basisPoints(pnl, invested);
@@ -34,8 +31,6 @@ final class HoldingLine {
   int get hashCode => Object.hash(symbol, quantity, invested, ltp);
 }
 
-/// Totals across all holdings. Each total is the exact sum of the rows, so
-/// the summary always agrees with what the list shows.
 final class PortfolioSummary {
   const PortfolioSummary({required this.invested, required this.currentValue, required this.holdingsCount});
 
@@ -64,7 +59,6 @@ final class PortfolioSummary {
   int get hashCode => Object.hash(invested, currentValue, holdingsCount);
 }
 
-/// The whole portfolio at one instant: sorted lines plus their totals.
 final class PortfolioSnapshot {
   PortfolioSnapshot({required List<HoldingLine> lines, required this.summary}) : lines = List.unmodifiable(lines);
 

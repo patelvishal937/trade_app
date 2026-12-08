@@ -26,12 +26,6 @@ class HoldingsSortNotifier extends Notifier<HoldingsSort> {
 
 final holdingsSortProvider = NotifierProvider<HoldingsSortNotifier, HoldingsSort>(HoldingsSortNotifier.new);
 
-/// The portfolio valued at the latest prices. The providers below narrow it so
-/// each widget rebuilds only when its own numbers change.
-///
-/// Prices are pushed in with `listen`, so the snapshot is recomputed the
-/// moment a tick arrives (cheap for a handful of holdings). It is never left
-/// stale for a widget to recompute lazily in the middle of a build.
 class PortfolioSnapshotNotifier extends Notifier<AsyncValue<PortfolioSnapshot>> {
   @override
   AsyncValue<PortfolioSnapshot> build() {
@@ -54,7 +48,6 @@ final portfolioSnapshotProvider = NotifierProvider<PortfolioSnapshotNotifier, As
   PortfolioSnapshotNotifier.new,
 );
 
-/// The row order. Changes only when rows swap places, not on every tick.
 final holdingSymbolsProvider = Provider<AsyncValue<SymbolOrder>>(
   (ref) => ref.watch(portfolioSnapshotProvider).whenData((snapshot) => SymbolOrder(snapshot.symbols)),
 );
@@ -67,8 +60,6 @@ final portfolioSummaryProvider = Provider<PortfolioSummary>(
   (ref) => ref.watch(portfolioSnapshotProvider.select((snapshot) => snapshot.value?.summary ?? PortfolioSummary.empty)),
 );
 
-/// A list of symbols compared by content, so an unchanged order does not
-/// notify listeners.
 final class SymbolOrder {
   SymbolOrder(List<String> symbols) : symbols = List.unmodifiable(symbols);
 

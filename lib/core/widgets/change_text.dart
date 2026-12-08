@@ -5,10 +5,6 @@ import '../money/money_format.dart';
 import '../theme/app_text_styles.dart';
 import '../theme/trading_colors.dart';
 
-/// "▲ +12.40 (+0.42%)" in the gain or loss colour.
-///
-/// Direction is shown three ways (glyph, sign and colour), never by colour
-/// alone.
 class ChangeText extends StatelessWidget {
   const ChangeText({
     super.key,

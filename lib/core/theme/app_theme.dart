@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'app_dimens.dart';
 import 'trading_colors.dart';
 
-/// "Terminal dark" and its light counterpart, both Material 3.
 abstract final class AppTheme {
   static final ThemeData dark = _build(
     brightness: Brightness.dark,

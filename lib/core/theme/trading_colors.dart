@@ -1,9 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Market-specific colours that Material's [ColorScheme] has no slot for.
-///
-/// Widgets read these through `context.tradingColors` and never hard-code
-/// green or red, so both themes stay consistent.
 @immutable
 class TradingColors extends ThemeExtension<TradingColors> {
   const TradingColors({
@@ -28,7 +24,7 @@ class TradingColors extends ThemeExtension<TradingColors> {
     gain: Color(0xFF26C281),
     loss: Color(0xFFF0524F),
     neutral: Color(0xFF8A8F98),
-    gainFlash: Color(0x2E26C281), // 18%
+    gainFlash: Color(0x2E26C281),
     lossFlash: Color(0x2EF0524F),
     surfaceRaised: Color(0xFF1D2026),
     divider: Color(0xFF262A31),
@@ -38,13 +34,12 @@ class TradingColors extends ThemeExtension<TradingColors> {
     gain: Color(0xFF0F8A5F),
     loss: Color(0xFFC62828),
     neutral: Color(0xFF5F6670),
-    gainFlash: Color(0x1F0F8A5F), // 12%
+    gainFlash: Color(0x1F0F8A5F),
     lossFlash: Color(0x1FC62828),
     surfaceRaised: Color(0xFFFFFFFF),
     divider: Color(0xFFE3E5E8),
   );
 
-  /// Colour for a signed value: gain above zero, loss below, neutral at zero.
   Color forSign(int sign) => sign > 0 ? gain : (sign < 0 ? loss : neutral);
 
   @override

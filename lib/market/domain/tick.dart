@@ -1,6 +1,5 @@
 import '../../core/money/money.dart';
 
-/// One trade print from a market feed: a new last traded price for a symbol.
 final class Tick {
   const Tick({required this.symbol, required this.price, required this.at});
 

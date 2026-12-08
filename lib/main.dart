@@ -11,7 +11,6 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   final database = AppDatabase.open();
-  // Read before the first frame so the app never flashes the wrong theme.
   final themeMode = parseThemeMode(await SettingsRepository(database).read(SettingsRepository.themeModeKey));
 
   runApp(

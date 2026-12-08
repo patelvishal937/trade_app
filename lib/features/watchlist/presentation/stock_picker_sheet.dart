@@ -5,8 +5,6 @@ import '../../../core/theme/app_dimens.dart';
 import '../../../market/data/stock_catalog.dart';
 import '../application/watchlist_providers.dart';
 
-/// Lists the ten stocks with a tick for those already in the watchlist.
-/// Tapping a stock adds or removes it straight away.
 Future<void> showStockPicker(BuildContext context, {required int watchlistId}) {
   return showModalBottomSheet<void>(
     context: context,

@@ -11,8 +11,6 @@ final watchlistRepositoryProvider = Provider<WatchlistRepository>(
   (ref) => DriftWatchlistRepository(ref.watch(databaseProvider)),
 );
 
-/// All watchlists, kept in step with the database, with optimistic updates
-/// for drag reorder so a dropped row never jumps back while the write runs.
 class WatchlistsController extends StreamNotifier<List<Watchlist>> {
   WatchlistRepository get _repository => ref.read(watchlistRepositoryProvider);
 
@@ -27,20 +25,17 @@ class WatchlistsController extends StreamNotifier<List<Watchlist>> {
 
   Future<Result<void>> addSymbol(int id, String symbol) => _repository.addSymbol(id, symbol);
 
-  /// Optimistic: a swiped-away row must leave the list in the same frame.
   Future<Result<void>> removeSymbol(int id, String symbol) {
     _applyLocally(id, (symbols) => [...symbols]..remove(symbol));
     return _persist(_repository.removeSymbol(id, symbol));
   }
 
-  /// Puts back a removed symbol at its old position (for Undo).
   Future<Result<void>> restoreSymbol(int id, String symbol, List<String> previousOrder) async {
     final added = await _repository.addSymbol(id, symbol);
     if (!added.isOk) return added;
     return _repository.reorder(id, previousOrder);
   }
 
-  /// Optimistic: a dropped row stays where it was dropped while the write runs.
   Future<Result<void>> reorder(int id, List<String> orderedSymbols) {
     _applyLocally(id, (_) => orderedSymbols);
     return _persist(_repository.reorder(id, orderedSymbols));
@@ -55,7 +50,6 @@ class WatchlistsController extends StreamNotifier<List<Watchlist>> {
     ]);
   }
 
-  /// On failure, reloads from the database so the screen shows what is saved.
   Future<Result<void>> _persist(Future<Result<void>> write) async {
     final result = await write;
     if (!result.isOk && ref.mounted) ref.invalidateSelf();
@@ -65,7 +59,6 @@ class WatchlistsController extends StreamNotifier<List<Watchlist>> {
 
 final watchlistsProvider = StreamNotifierProvider<WatchlistsController, List<Watchlist>>(WatchlistsController.new);
 
-/// The watchlist whose chip is selected. `null` means "the first one".
 class SelectedWatchlistNotifier extends Notifier<int?> {
   @override
   int? build() => null;

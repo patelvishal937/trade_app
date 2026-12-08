@@ -1,12 +1,9 @@
 import '../../../core/error/failure.dart';
 import '../../../core/error/result.dart';
 
-/// Rules for a watchlist name, shared by create and rename.
 abstract final class WatchlistName {
   static const int maxLength = 30;
 
-  /// Trims and collapses spaces, then checks the name is non-empty, short
-  /// enough and not already used (case-insensitive).
   static Result<String> validate(String raw, {required Iterable<String> existingNames}) {
     final name = raw.trim().replaceAll(RegExp(r'\s+'), ' ');
     if (name.isEmpty) return const Err(ValidationFailure('Enter a name'));
@@ -20,6 +17,5 @@ abstract final class WatchlistName {
     return Ok(name);
   }
 
-  /// The form used for uniqueness: case-insensitive.
   static String keyOf(String name) => name.trim().toLowerCase();
 }

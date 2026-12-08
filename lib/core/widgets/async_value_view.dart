@@ -3,8 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'empty_state.dart';
 
-/// Renders the loading, error and data states of an [AsyncValue], so every
-/// screen backed by a stream handles all three the same way.
 class AsyncValueView<T> extends StatelessWidget {
   const AsyncValueView({super.key, required this.value, required this.data, this.onRetry});
 

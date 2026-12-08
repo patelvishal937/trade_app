@@ -1,4 +1,3 @@
-/// A tradable instrument, identified by its exchange symbol.
 final class Stock {
   const Stock({required this.symbol, required this.name});
 

@@ -12,7 +12,6 @@ class TicketState {
   final OrderSide side;
   final bool submitting;
 
-  /// The reason the last submit was rejected, shown under the quantity field.
   final String? error;
 
   TicketState copyWith({OrderSide? side, bool? submitting, String? error, bool clearError = false}) => TicketState(
@@ -29,7 +28,6 @@ class TicketState {
   int get hashCode => Object.hash(side, submitting, error);
 }
 
-/// The buy/sell ticket for one symbol and starting side.
 typedef TicketArgs = ({String symbol, OrderSide side});
 
 class TicketController extends Notifier<TicketState> {
@@ -46,9 +44,6 @@ class TicketController extends Notifier<TicketState> {
     if (state.error != null) state = state.copyWith(clearError: true);
   }
 
-  /// Places the order. Returns the executed order, or `null` if it was
-  /// rejected (the reason is in [TicketState.error]) or a submit is already
-  /// running (a double tap places one order, not two).
   Future<ExecutedOrder?> submit(String quantityText) async {
     if (state.submitting) return null;
     state = state.copyWith(submitting: true, clearError: true);

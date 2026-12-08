@@ -25,7 +25,7 @@ void main() {
     expect(find.text('TCS'), findsNothing);
     expect(await saved(), ['RELIANCE', 'INFY', 'HDFCBANK', 'ICICIBANK']);
 
-    await tester.pump(const Duration(seconds: 1)); // let the SnackBar finish sliding in
+    await tester.pump(const Duration(seconds: 1));
     await tester.tap(find.text('Undo'));
     await app.settle(tester);
     expect(await saved(), AppDatabase.starterSymbols);

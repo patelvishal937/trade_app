@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_dimens.dart';
 
-/// A centred icon, title, message and optional action for empty screens.
 class EmptyState extends StatelessWidget {
   const EmptyState({
     super.key,

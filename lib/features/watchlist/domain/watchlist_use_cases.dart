@@ -3,7 +3,6 @@ import 'watchlist.dart';
 import 'watchlist_name.dart';
 import 'watchlist_repository.dart';
 
-/// Creates a watchlist after validating its name.
 class CreateWatchlist {
   CreateWatchlist(this._repository);
 
@@ -19,8 +18,6 @@ class CreateWatchlist {
   }
 }
 
-/// Renames a watchlist after validating the new name. Keeping the current
-/// name, or changing only its case, is allowed.
 class RenameWatchlist {
   RenameWatchlist(this._repository);
 

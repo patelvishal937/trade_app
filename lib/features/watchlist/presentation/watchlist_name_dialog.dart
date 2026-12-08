@@ -3,10 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../core/error/result.dart';
 import '../domain/watchlist_name.dart';
 
-/// Asks for a watchlist name and shows the save error inline.
-///
-/// [onSave] does the create or rename; the dialog closes only when it
-/// succeeds, so a duplicate name can be corrected without retyping.
 Future<bool> showWatchlistNameDialog(
   BuildContext context, {
   required String title,

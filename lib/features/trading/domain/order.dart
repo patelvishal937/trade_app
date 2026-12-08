@@ -8,12 +8,9 @@ enum OrderSide {
 
   final String label;
 
-  /// Parses the stored or routed name, defaulting to [buy].
   static OrderSide parse(String? value) => value == 'sell' ? sell : buy;
 }
 
-/// What the user asked to trade. Market orders only for now; limit and
-/// stop-loss orders would turn this into a sealed family of request types.
 final class OrderRequest {
   const OrderRequest({required this.symbol, required this.side, required this.quantity});
 
@@ -22,7 +19,6 @@ final class OrderRequest {
   final int quantity;
 }
 
-/// A filled order as recorded in history.
 final class Order {
   const Order({
     required this.id,
@@ -40,13 +36,10 @@ final class Order {
   final OrderSide side;
   final int quantity;
 
-  /// Execution price per share: the LTP at the moment of submission.
   final Money price;
 
-  /// quantity × price.
   final Money value;
 
-  /// Profit or loss booked by a sell; `null` for buys.
   final Money? realisedPnl;
   final DateTime createdAt;
 
@@ -66,7 +59,6 @@ final class Order {
   int get hashCode => Object.hash(id, symbol, side, quantity, price, value, realisedPnl, createdAt);
 }
 
-/// The result of a successful order, for the confirmation screen.
 final class ExecutedOrder {
   const ExecutedOrder({required this.order, required this.balanceAfter, required this.quantityHeldAfter});
 

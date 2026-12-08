@@ -1,6 +1,5 @@
 import '../database/app_database.dart';
 
-/// Key/value app preferences stored in the `app_settings` table.
 class SettingsRepository {
   SettingsRepository(this._db);
 

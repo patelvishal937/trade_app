@@ -3,11 +3,6 @@ import 'holding.dart';
 import 'holdings_sort.dart';
 import 'portfolio_snapshot.dart';
 
-/// Values every holding at the live price, sorts the lines and totals them.
-///
-/// A use case because it holds the valuation rules: a holding with no live
-/// price is valued at its average cost (zero P&L) rather than dropped, so the
-/// summary never disagrees with the list.
 class BuildPortfolioSnapshot {
   const BuildPortfolioSnapshot();
 

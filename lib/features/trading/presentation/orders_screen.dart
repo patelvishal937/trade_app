@@ -14,7 +14,6 @@ import '../../../core/widgets/empty_state.dart';
 import '../application/trading_providers.dart';
 import '../domain/order.dart';
 
-/// Cash balance and every filled order, newest first.
 class OrdersScreen extends ConsumerWidget {
   const OrdersScreen({super.key});
 

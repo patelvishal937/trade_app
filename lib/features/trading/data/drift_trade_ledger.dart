@@ -8,10 +8,6 @@ import '../domain/order.dart';
 import '../domain/order_validator.dart';
 import '../domain/trading_repositories.dart';
 
-/// Applies orders inside one SQLite transaction.
-///
-/// Balance and held quantity are re-read and re-checked inside the
-/// transaction, so two orders submitted back to back can never overspend.
 class DriftTradeLedger implements TradeLedger {
   DriftTradeLedger(this._db, {DateTime Function()? clock}) : _clock = clock ?? DateTime.now;
 
@@ -68,7 +64,6 @@ class DriftTradeLedger implements TradeLedger {
       case OrderSide.sell:
         balanceAfter = balance + value;
         heldAfter = held - request.quantity;
-        // Release the sold shares' share of the cost; all of it on a full exit.
         final released = heldAfter == 0 ? invested : invested.proportion(request.quantity, held);
         realisedPnl = value - released;
         final holdingQuery = _db.delete(_db.holdings)..where((h) => h.symbol.equals(request.symbol));

@@ -1,7 +1,6 @@
 import '../../core/money/money.dart';
 import '../domain/stock.dart';
 
-/// The ten instruments the app trades, with their previous closing prices.
 abstract final class StockCatalog {
   static const List<Stock> stocks = [
     Stock(symbol: 'RELIANCE', name: 'Reliance Industries'),
@@ -37,6 +36,5 @@ abstract final class StockCatalog {
 
   static Stock? bySymbol(String symbol) => _bySymbol[symbol];
 
-  /// Company name for display, falling back to the symbol itself.
   static String nameOf(String symbol) => _bySymbol[symbol]?.name ?? symbol;
 }

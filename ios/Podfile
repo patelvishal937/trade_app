@@ -39,11 +39,8 @@ end
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)
-    # Current Xcode supports iOS 15 and later; some pods still declare 12 or 13.
     target.build_configurations.each do |config|
       config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
-      # Xcode 27's lipo rejects Flutter's two-architecture check; simulators
-      # on Apple silicon only need arm64.
       config.build_settings['EXCLUDED_ARCHS[sdk=iphonesimulator*]'] = 'x86_64'
     end
   end

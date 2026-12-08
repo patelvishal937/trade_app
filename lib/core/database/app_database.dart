@@ -5,15 +5,12 @@ import 'tables.dart';
 
 part 'app_database.g.dart';
 
-/// The app's single SQLite database.
 @DriftDatabase(tables: [Watchlists, WatchlistItems, Wallet, Holdings, Orders, AppSettings])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
-  /// Opens the on-device database file.
   factory AppDatabase.open() => AppDatabase(driftDatabase(name: 'trade_app'));
 
-  /// Starting cash: ₹10,00,000.
   static const int initialBalancePaise = 100000000;
 
   @override
@@ -31,7 +28,6 @@ class AppDatabase extends _$AppDatabase {
     },
   );
 
-  /// A first launch opens on a populated watchlist rather than an empty one.
   static const String starterWatchlistName = 'My watchlist';
   static const List<String> starterSymbols = ['RELIANCE', 'TCS', 'INFY', 'HDFCBANK', 'ICICIBANK'];
 

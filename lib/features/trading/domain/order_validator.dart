@@ -4,13 +4,9 @@ import '../../../core/money/money.dart';
 import '../../../core/money/money_format.dart';
 import 'order.dart';
 
-/// The rules an order must pass. Used live by the ticket form, again by the
-/// PlaceOrder use case, and once more inside the ledger's transaction.
 abstract final class OrderValidator {
   static const int maxQuantity = 1000000;
 
-  /// Parses the quantity field. Rejects empty, zero, negative, fractional,
-  /// non-numeric and oversized input.
   static Result<int> parseQuantity(String raw) {
     final text = raw.trim();
     if (text.isEmpty) return const Err(ValidationFailure('Enter a quantity'));
@@ -27,8 +23,6 @@ abstract final class OrderValidator {
     return Ok(quantity);
   }
 
-  /// Checks a parsed order against the cash balance (buy) or shares held
-  /// (sell). Returns `null` if the order can go ahead.
   static Failure? checkAffordable({
     required OrderSide side,
     required String symbol,

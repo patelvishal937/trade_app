@@ -15,17 +15,8 @@ import 'package:trade_app/market/application/market_providers.dart';
 import 'package:trade_app/market/data/mock_market_data_source.dart';
 import 'package:trade_app/market/data/stock_catalog.dart';
 
-/// Frame timing under the Stress preset (10 ticks/s per stock, 100/s total).
-///
-/// Run in profile mode on a real device or desktop:
-///   flutter drive --profile -d macos \
-///     --driver=test_driver/perf_driver.dart \
-///     --target=integration_test/stress_perf_test.dart
-///
-/// Summaries are written to `build/<screen>.timeline_summary.json`.
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized()
-    // Draw every frame the app asks for, as a real device would.
     ..framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
 
   testWidgets('screens stay smooth at 100 ticks per second', (tester) async {
@@ -35,7 +26,6 @@ void main() {
       random: Random(42),
       ticksPerSecondPerSymbol: FeedPreset.stress.ticksPerSecondPerSymbol,
     );
-    // A few holdings so the Holdings screen has live rows to revalue.
     final ledger = DriftTradeLedger(db);
     for (final symbol in ['RELIANCE', 'TCS', 'INFY', 'SBIN', 'ITC']) {
       await ledger.execute(

@@ -40,7 +40,6 @@ class DriftWatchlistRepository implements WatchlistRepository {
         symbols[list.id] = [];
       }
       final item = row.readTableOrNull(_db.watchlistItems);
-      // Ignore symbols the app no longer knows, rather than crash on them.
       if (item != null && StockCatalog.contains(item.symbol)) symbols[list.id]!.add(item.symbol);
     }
     return [for (final id in order) Watchlist(id: id, name: names[id]!, symbols: symbols[id]!)];

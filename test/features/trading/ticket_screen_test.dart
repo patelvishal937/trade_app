@@ -24,7 +24,7 @@ void main() {
   testWidgets('warns live when the order costs more than the balance', (tester) async {
     final app = await TestApp.pump(tester, at: '/trade/TCS');
 
-    await tester.enterText(quantity, '1000'); // 1000 × ₹4,100 > ₹10,00,000
+    await tester.enterText(quantity, '1000');
     await app.settle(tester);
 
     expect(find.textContaining('Insufficient balance'), findsOneWidget);

@@ -31,7 +31,6 @@ final balanceProvider = StreamProvider<Money>((ref) => ref.watch(walletRepositor
 
 final ordersProvider = StreamProvider<List<Order>>((ref) => ref.watch(orderRepositoryProvider).watchOrders());
 
-/// Shares of [symbol] currently held, 0 when none.
 final heldQuantityProvider = Provider.family<AsyncValue<int>, String>(
   (ref, symbol) => ref
       .watch(holdingsProvider)

@@ -19,8 +19,6 @@ import '../application/trading_providers.dart';
 import '../domain/order.dart';
 import '../domain/order_validator.dart';
 
-/// Market order ticket. The value shown follows the live price; the order
-/// fills at the LTP of the moment Buy or Sell is pressed.
 class TicketScreen extends ConsumerStatefulWidget {
   const TicketScreen({super.key, required this.symbol, required this.initialSide});
 
@@ -58,8 +56,6 @@ class _TicketScreenState extends ConsumerState<TicketScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text('${state.side.label} ${widget.symbol}')),
-      // The button lives in the body, not bottomNavigationBar, so it rides
-      // above the keyboard instead of being hidden by it.
       body: Column(
         children: [
           Expanded(
@@ -179,7 +175,6 @@ class _TicketHeader extends ConsumerWidget {
   }
 }
 
-/// Live price, estimated value and what the user can afford or sell.
 class _OrderSummary extends ConsumerWidget {
   const _OrderSummary({required this.symbol, required this.side, required this.quantityText});
 

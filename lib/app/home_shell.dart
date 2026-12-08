@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-/// The bottom navigation bar around the four tabs. Each tab keeps its own
-/// navigation stack and scroll position.
 class HomeShell extends StatelessWidget {
   const HomeShell({super.key, required this.shell});
 

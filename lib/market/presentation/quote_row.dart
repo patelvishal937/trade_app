@@ -10,11 +10,6 @@ import '../application/market_providers.dart';
 import '../data/stock_catalog.dart';
 import '../domain/quote.dart';
 
-/// A 64 px row: symbol and company on the left, live price and change on
-/// the right. Used by Markets and every watchlist.
-///
-/// Only the price block watches the quote, so a tick rebuilds two text
-/// widgets, never the whole row or its neighbours.
 class QuoteRow extends StatelessWidget {
   const QuoteRow({super.key, required this.symbol, this.onTap, this.leading});
 
@@ -92,7 +87,6 @@ class _LivePrice extends ConsumerWidget {
 }
 
 extension PriceDirectionSign on PriceDirection {
-  /// 1 up, -1 down, 0 flat.
   int get sign => switch (this) {
     PriceDirection.up => 1,
     PriceDirection.down => -1,
