@@ -4,6 +4,7 @@ import '../../../core/database/database_provider.dart';
 import '../../../core/money/money.dart';
 import '../../../market/application/market_providers.dart';
 import '../../portfolio/application/portfolio_providers.dart';
+import '../../portfolio/domain/holding.dart';
 import '../data/drift_trade_ledger.dart';
 import '../data/drift_trading_repositories.dart';
 import '../domain/order.dart';
@@ -31,8 +32,11 @@ final balanceProvider = StreamProvider<Money>((ref) => ref.watch(walletRepositor
 
 final ordersProvider = StreamProvider<List<Order>>((ref) => ref.watch(orderRepositoryProvider).watchOrders());
 
+final heldPositionProvider = Provider.family<AsyncValue<Holding?>, String>(
+  (ref, symbol) =>
+      ref.watch(holdingsProvider).whenData((holdings) => holdings.where((h) => h.symbol == symbol).firstOrNull),
+);
+
 final heldQuantityProvider = Provider.family<AsyncValue<int>, String>(
-  (ref, symbol) => ref
-      .watch(holdingsProvider)
-      .whenData((holdings) => holdings.where((h) => h.symbol == symbol).firstOrNull?.quantity ?? 0),
+  (ref, symbol) => ref.watch(heldPositionProvider(symbol)).whenData((holding) => holding?.quantity ?? 0),
 );

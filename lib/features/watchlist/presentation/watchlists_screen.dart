@@ -16,15 +16,23 @@ import '../domain/watchlist.dart';
 import 'stock_picker_sheet.dart';
 import 'watchlist_name_dialog.dart';
 
-class WatchlistsScreen extends ConsumerWidget {
+class WatchlistsScreen extends ConsumerStatefulWidget {
   const WatchlistsScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<WatchlistsScreen> createState() => _WatchlistsScreenState();
+}
+
+class _WatchlistsScreenState extends ConsumerState<WatchlistsScreen> {
+  bool _editing = false;
+
+  @override
+  Widget build(BuildContext context) {
     final watchlists = ref.watch(watchlistsProvider);
     final selectedId = ref.watch(selectedWatchlistIdProvider);
     final lists = watchlists.value ?? const <Watchlist>[];
     final selected = lists.where((w) => w.id == selectedId).firstOrNull ?? lists.firstOrNull;
+    final editing = _editing && selected != null;
 
     return Scaffold(
       appBar: AppBar(
@@ -36,8 +44,13 @@ class WatchlistsScreen extends ConsumerWidget {
               tooltip: 'Add stocks',
               onPressed: () => showStockPicker(context, watchlistId: selected.id),
             ),
-          if (selected != null) _WatchlistMenu(watchlist: selected),
-          const SettingsAction(),
+          if (selected != null)
+            TextButton(
+              key: const ValueKey('edit-watchlist'),
+              onPressed: () => setState(() => _editing = !_editing),
+              child: Text(editing ? 'Done' : 'Edit'),
+            ),
+          if (!editing) const SettingsAction(),
         ],
       ),
       body: AsyncValueView(
@@ -57,7 +70,10 @@ class WatchlistsScreen extends ConsumerWidget {
             children: [
               _WatchlistChips(lists: lists, selectedId: selected.id),
               const Divider(height: 1),
-              Expanded(child: _WatchlistBody(watchlist: selected)),
+              Expanded(
+                child: _WatchlistBody(watchlist: selected, editing: editing),
+              ),
+              if (editing) _EditBar(watchlist: selected, onDeleted: () => setState(() => _editing = false)),
             ],
           );
         },
@@ -113,25 +129,47 @@ class _WatchlistChips extends ConsumerWidget {
   }
 }
 
-enum _MenuAction { rename, delete }
-
-class _WatchlistMenu extends ConsumerWidget {
-  const _WatchlistMenu({required this.watchlist});
+class _EditBar extends ConsumerWidget {
+  const _EditBar({required this.watchlist, required this.onDeleted});
 
   final Watchlist watchlist;
+  final VoidCallback onDeleted;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return PopupMenuButton<_MenuAction>(
-      tooltip: 'Watchlist options',
-      onSelected: (action) => switch (action) {
-        _MenuAction.rename => _rename(context, ref),
-        _MenuAction.delete => _delete(context, ref),
-      },
-      itemBuilder: (_) => const [
-        PopupMenuItem(value: _MenuAction.rename, child: Text('Rename')),
-        PopupMenuItem(value: _MenuAction.delete, child: Text('Delete')),
-      ],
+    final colors = context.tradingColors;
+    return Material(
+      color: Theme.of(context).colorScheme.surfaceContainer,
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.all(AppDimens.gutter),
+          child: Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  icon: const Icon(Icons.edit_outlined),
+                  label: const Text('Rename'),
+                  onPressed: () => _rename(context, ref),
+                ),
+              ),
+              const SizedBox(width: AppDimens.gap),
+              Expanded(
+                child: OutlinedButton.icon(
+                  key: const ValueKey('delete-watchlist'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: colors.loss,
+                    side: BorderSide(color: colors.loss),
+                  ),
+                  icon: const Icon(Icons.delete_outline),
+                  label: const Text('Delete list'),
+                  onPressed: () => _delete(context, ref),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -158,6 +196,7 @@ class _WatchlistMenu extends ConsumerWidget {
     if (confirmed != true) return;
     final result = await ref.read(watchlistsProvider.notifier).delete(watchlist.id);
     ref.read(selectedWatchlistIdProvider.notifier).select(null);
+    onDeleted();
     if (result case Err(:final failure) when context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(failure.message)));
     }
@@ -165,9 +204,10 @@ class _WatchlistMenu extends ConsumerWidget {
 }
 
 class _WatchlistBody extends ConsumerWidget {
-  const _WatchlistBody({required this.watchlist});
+  const _WatchlistBody({required this.watchlist, required this.editing});
 
   final Watchlist watchlist;
+  final bool editing;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -193,18 +233,31 @@ class _WatchlistBody extends ConsumerWidget {
       },
       itemBuilder: (context, index) {
         final symbol = symbols[index];
-        return _DismissibleRow(key: ValueKey(symbol), watchlist: watchlist, symbol: symbol, index: index);
+        return _DismissibleRow(
+          key: ValueKey(symbol),
+          watchlist: watchlist,
+          symbol: symbol,
+          index: index,
+          editing: editing,
+        );
       },
     );
   }
 }
 
 class _DismissibleRow extends ConsumerWidget {
-  const _DismissibleRow({super.key, required this.watchlist, required this.symbol, required this.index});
+  const _DismissibleRow({
+    super.key,
+    required this.watchlist,
+    required this.symbol,
+    required this.index,
+    required this.editing,
+  });
 
   final Watchlist watchlist;
   final String symbol;
   final int index;
+  final bool editing;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -228,13 +281,32 @@ class _DismissibleRow extends ConsumerWidget {
         color: theme.scaffoldBackgroundColor,
         child: QuoteRow(
           symbol: symbol,
-          onTap: () => openTicket(context, symbol),
-          leading: ReorderableDragStartListener(
-            index: index,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppDimens.gap + AppDimens.gapSmall),
-              child: Icon(Icons.drag_indicator, color: theme.colorScheme.onSurfaceVariant, semanticLabel: 'Reorder'),
-            ),
+          onTap: editing ? null : () => openTicket(context, symbol),
+          leading: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (editing)
+                IconButton(
+                  key: ValueKey('remove-$symbol'),
+                  icon: Icon(Icons.remove_circle, color: colors.loss),
+                  tooltip: 'Remove $symbol',
+                  onPressed: () => _remove(context, ref),
+                ),
+              ReorderableDragStartListener(
+                index: index,
+                child: Padding(
+                  padding: EdgeInsets.only(
+                    left: editing ? 0 : AppDimens.gap + AppDimens.gapSmall,
+                    right: AppDimens.gap + AppDimens.gapSmall,
+                  ),
+                  child: Icon(
+                    Icons.drag_indicator,
+                    color: theme.colorScheme.onSurfaceVariant,
+                    semanticLabel: 'Reorder',
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -252,6 +324,8 @@ class _DismissibleRow extends ConsumerWidget {
         messenger.showSnackBar(
           SnackBar(
             content: Text('Removed $symbol from ${watchlist.name}'),
+            persist: false,
+            duration: const Duration(seconds: 4),
             action: SnackBarAction(
               label: 'Undo',
               onPressed: () => controller.restoreSymbol(watchlist.id, symbol, previousOrder),

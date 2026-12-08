@@ -60,10 +60,11 @@ class _TicketScreenState extends ConsumerState<TicketScreen> {
         children: [
           Expanded(
             child: ListView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               padding: const EdgeInsets.all(AppDimens.gutter),
               children: [
                 _TicketHeader(symbol: widget.symbol),
-                const SizedBox(height: AppDimens.gutter + AppDimens.gap),
+                const SizedBox(height: AppDimens.gutter),
                 SegmentedButton<OrderSide>(
                   segments: const [
                     ButtonSegment(value: OrderSide.buy, label: Text('Buy')),
@@ -77,7 +78,7 @@ class _TicketScreenState extends ConsumerState<TicketScreen> {
                   ),
                   onSelectionChanged: state.submitting ? null : (selection) => controller.setSide(selection.first),
                 ),
-                const SizedBox(height: AppDimens.gutter + AppDimens.gap),
+                const SizedBox(height: AppDimens.gutter),
                 TextField(
                   key: const ValueKey('quantity'),
                   controller: _quantity,
@@ -101,24 +102,43 @@ class _TicketScreenState extends ConsumerState<TicketScreen> {
                 ValueListenableBuilder<TextEditingValue>(
                   valueListenable: _quantity,
                   builder: (context, value, _) =>
-                      _OrderSummary(symbol: widget.symbol, side: state.side, quantityText: value.text),
+                      _PositionCard(symbol: widget.symbol, side: state.side, quantityText: value.text),
                 ),
               ],
             ),
           ),
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(AppDimens.gutter),
-              child: SizedBox(
-                width: double.infinity,
-                height: 52,
-                child: FilledButton(
-                  key: const ValueKey('submit'),
-                  style: FilledButton.styleFrom(backgroundColor: sideColor, foregroundColor: Colors.white),
-                  onPressed: state.submitting ? null : _submit,
-                  child: state.submitting
-                      ? const SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.5))
-                      : Text('${state.side.label} ${widget.symbol}', style: const TextStyle(fontSize: 16)),
+          Material(
+            color: Theme.of(context).colorScheme.surfaceContainer,
+            child: SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(AppDimens.gutter, AppDimens.gap, AppDimens.gutter, AppDimens.gutter),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ValueListenableBuilder<TextEditingValue>(
+                      valueListenable: _quantity,
+                      builder: (context, value, _) => _OrderBar(
+                        symbol: widget.symbol,
+                        side: state.side,
+                        quantityText: value.text,
+                        showWarning: state.error == null,
+                      ),
+                    ),
+                    const SizedBox(height: AppDimens.gap),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 52,
+                      child: FilledButton(
+                        key: const ValueKey('submit'),
+                        style: FilledButton.styleFrom(backgroundColor: sideColor, foregroundColor: Colors.white),
+                        onPressed: state.submitting ? null : _submit,
+                        child: state.submitting
+                            ? const SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.5))
+                            : Text('${state.side.label} ${widget.symbol}', style: const TextStyle(fontSize: 16)),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -175,12 +195,13 @@ class _TicketHeader extends ConsumerWidget {
   }
 }
 
-class _OrderSummary extends ConsumerWidget {
-  const _OrderSummary({required this.symbol, required this.side, required this.quantityText});
+class _OrderBar extends ConsumerWidget {
+  const _OrderBar({required this.symbol, required this.side, required this.quantityText, required this.showWarning});
 
   final String symbol;
   final OrderSide side;
   final String quantityText;
+  final bool showWarning;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -191,9 +212,10 @@ class _OrderSummary extends ConsumerWidget {
     final value = quantity == null ? null : ltp.times(quantity);
     final colors = context.tradingColors;
     final theme = Theme.of(context);
+    final labelStyle = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
 
     final String? warning = switch ((quantity, balance, held)) {
-      (final int q, final Money cash, final int shares) => OrderValidator.checkAffordable(
+      (final int q, final Money cash, final int shares) when showWarning => OrderValidator.checkAffordable(
         side: side,
         symbol: symbol,
         quantity: q,
@@ -204,39 +226,100 @@ class _OrderSummary extends ConsumerWidget {
       _ => null,
     };
 
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Estimated value', style: labelStyle),
+                  Text(
+                    value == null ? '—' : MoneyFormat.rupees(value),
+                    style: AppTextStyles.price.copyWith(color: theme.colorScheme.onSurface),
+                  ),
+                ],
+              ),
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(side == OrderSide.buy ? 'Available cash' : 'Shares held', style: labelStyle),
+                Text(
+                  side == OrderSide.buy
+                      ? (balance == null ? '—' : MoneyFormat.rupees(balance))
+                      : (held == null ? '—' : MoneyFormat.quantity(held)),
+                  style: AppTextStyles.figure.copyWith(color: theme.colorScheme.onSurface),
+                ),
+              ],
+            ),
+          ],
+        ),
+        if (warning != null) ...[
+          const SizedBox(height: AppDimens.gapSmall),
+          Row(
+            children: [
+              Icon(Icons.info_outline, size: 16, color: colors.loss),
+              const SizedBox(width: AppDimens.gap),
+              Expanded(
+                child: Text(warning, maxLines: 2, style: theme.textTheme.bodySmall?.copyWith(color: colors.loss)),
+              ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _PositionCard extends ConsumerWidget {
+  const _PositionCard({required this.symbol, required this.side, required this.quantityText});
+
+  final String symbol;
+  final OrderSide side;
+  final String quantityText;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final ltp = ref.watch(quoteProvider(symbol).select((quote) => quote.ltp));
+    final position = ref.watch(heldPositionProvider(symbol)).value;
+    final quantity = OrderValidator.parseQuantity(quantityText).valueOrNull;
+    final theme = Theme.of(context);
+    final noteStyle = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+
+    final lines = <Widget>[_SummaryLine(label: 'Market price', value: MoneyFormat.rupees(ltp))];
+    if (position == null) {
+      lines.add(_SummaryLine(label: 'Your position', value: side == OrderSide.sell ? 'None to sell' : 'None yet'));
+    } else {
+      final average = position.averageCost;
+      final current = ltp.times(position.quantity);
+      final pnl = current - position.invested;
+      lines.addAll([
+        const Divider(height: AppDimens.gutter),
+        _SummaryLine(label: 'Shares held', value: MoneyFormat.quantity(position.quantity)),
+        _SummaryLine(label: 'Avg buy price', value: MoneyFormat.rupees(average)),
+        _SummaryLine(label: 'Invested', value: MoneyFormat.rupees(position.invested)),
+        _SummaryLine(label: 'Current value', value: MoneyFormat.rupees(current)),
+        _PnlLine(label: 'Unrealised P&L', pnl: pnl, basisPoints: basisPoints(pnl, position.invested)),
+      ]);
+      if (side == OrderSide.sell && quantity != null && quantity <= position.quantity) {
+        final cost = average.times(quantity);
+        final realised = ltp.times(quantity) - cost;
+        lines.add(_PnlLine(label: 'P&L on this sale', pnl: realised, basisPoints: basisPoints(realised, cost)));
+      }
+    }
+
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(AppDimens.gutter),
         child: Column(
           children: [
-            _SummaryLine(label: 'Market price', value: MoneyFormat.rupees(ltp)),
-            _SummaryLine(
-              label: 'Estimated value',
-              value: value == null ? '—' : MoneyFormat.rupees(value),
-              emphasise: true,
-            ),
-            const Divider(height: AppDimens.gutter * 1.5),
-            if (side == OrderSide.buy)
-              _SummaryLine(label: 'Available cash', value: balance == null ? '—' : MoneyFormat.rupees(balance))
-            else
-              _SummaryLine(label: 'Shares held', value: held == null ? '—' : MoneyFormat.quantity(held)),
-            if (warning != null) ...[
-              const SizedBox(height: AppDimens.gap),
-              Row(
-                children: [
-                  Icon(Icons.info_outline, size: 16, color: colors.loss),
-                  const SizedBox(width: AppDimens.gap),
-                  Expanded(
-                    child: Text(warning, style: theme.textTheme.bodySmall?.copyWith(color: colors.loss)),
-                  ),
-                ],
-              ),
-            ],
+            ...lines,
             const SizedBox(height: AppDimens.gap),
-            Text(
-              'Market order. Fills at the live price when you tap ${side.label}.',
-              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-            ),
+            Text('Market order. Fills at the live price when you tap ${side.label}.', style: noteStyle),
           ],
         ),
       ),
@@ -244,12 +327,12 @@ class _OrderSummary extends ConsumerWidget {
   }
 }
 
-class _SummaryLine extends StatelessWidget {
-  const _SummaryLine({required this.label, required this.value, this.emphasise = false});
+class _PnlLine extends StatelessWidget {
+  const _PnlLine({required this.label, required this.pnl, required this.basisPoints});
 
   final String label;
-  final String value;
-  final bool emphasise;
+  final Money pnl;
+  final int basisPoints;
 
   @override
   Widget build(BuildContext context) {
@@ -261,12 +344,30 @@ class _SummaryLine extends StatelessWidget {
           Expanded(
             child: Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
           ),
-          Text(
-            value,
-            style: (emphasise ? AppTextStyles.price : AppTextStyles.figure).copyWith(
-              color: theme.colorScheme.onSurface,
-            ),
+          ChangeText(change: pnl, basisPoints: basisPoints, showCurrency: true, style: AppTextStyles.figure),
+        ],
+      ),
+    );
+  }
+}
+
+class _SummaryLine extends StatelessWidget {
+  const _SummaryLine({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppDimens.gapSmall),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
           ),
+          Text(value, style: AppTextStyles.figure.copyWith(color: theme.colorScheme.onSurface)),
         ],
       ),
     );

@@ -44,4 +44,25 @@ void main() {
     expect(find.text('You already have a watchlist called "my WATCHLIST"'), findsOneWidget);
     await app.dispose(tester);
   });
+
+  testWidgets('Edit mode shows remove buttons and can delete the list', (tester) async {
+    final app = await TestApp.pump(tester, at: '/watchlists');
+    Future<List<String>> saved() async => (await DriftWatchlistRepository(app.db).getAll()).single.symbols;
+
+    await tester.tap(find.byKey(const ValueKey('edit-watchlist')));
+    await app.settle(tester);
+    await tester.tap(find.byKey(const ValueKey('remove-INFY')));
+    await app.settle(tester);
+    expect(await saved(), ['RELIANCE', 'TCS', 'HDFCBANK', 'ICICIBANK']);
+    await tester.pump(const Duration(seconds: 5));
+    await app.settle(tester);
+
+    await tester.tap(find.byKey(const ValueKey('delete-watchlist')));
+    await app.settle(tester);
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+    await app.settle(tester);
+    expect(await DriftWatchlistRepository(app.db).getAll(), isEmpty);
+    expect(find.text('No watchlists yet'), findsOneWidget);
+    await app.dispose(tester);
+  });
 }
