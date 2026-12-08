@@ -3,8 +3,7 @@
 part of 'app_database.dart';
 
 // ignore_for_file: type=lint
-class $WatchlistsTable extends Watchlists
-    with TableInfo<$WatchlistsTable, WatchlistRow> {
+class $WatchlistsTable extends Watchlists with TableInfo<$WatchlistsTable, WatchlistRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -18,9 +17,7 @@ class $WatchlistsTable extends Watchlists
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _nameMeta = const VerificationMeta('name');
   @override
@@ -28,16 +25,11 @@ class $WatchlistsTable extends Watchlists
     'name',
     aliasedName,
     false,
-    additionalChecks: GeneratedColumn.checkTextLength(
-      minTextLength: 1,
-      maxTextLength: 30,
-    ),
+    additionalChecks: GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 30),
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _nameKeyMeta = const VerificationMeta(
-    'nameKey',
-  );
+  static const VerificationMeta _nameKeyMeta = const VerificationMeta('nameKey');
   @override
   late final GeneratedColumn<String> nameKey = GeneratedColumn<String>(
     'name_key',
@@ -47,9 +39,7 @@ class $WatchlistsTable extends Watchlists
     requiredDuringInsert: true,
     defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
   );
-  static const VerificationMeta _createdAtMeta = const VerificationMeta(
-    'createdAt',
-  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
   @override
   late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
     'created_at',
@@ -66,36 +56,24 @@ class $WatchlistsTable extends Watchlists
   String get actualTableName => $name;
   static const String $name = 'watchlists';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<WatchlistRow> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<WatchlistRow> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('name')) {
-      context.handle(
-        _nameMeta,
-        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
-      );
+      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
     if (data.containsKey('name_key')) {
-      context.handle(
-        _nameKeyMeta,
-        nameKey.isAcceptableOrUnknown(data['name_key']!, _nameKeyMeta),
-      );
+      context.handle(_nameKeyMeta, nameKey.isAcceptableOrUnknown(data['name_key']!, _nameKeyMeta));
     } else if (isInserting) {
       context.missing(_nameKeyMeta);
     }
     if (data.containsKey('created_at')) {
-      context.handle(
-        _createdAtMeta,
-        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
-      );
+      context.handle(_createdAtMeta, createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
@@ -108,22 +86,10 @@ class $WatchlistsTable extends Watchlists
   WatchlistRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return WatchlistRow(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      name: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}name'],
-      )!,
-      nameKey: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}name_key'],
-      )!,
-      createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created_at'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      nameKey: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name_key'])!,
+      createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
     );
   }
 
@@ -140,12 +106,7 @@ class WatchlistRow extends DataClass implements Insertable<WatchlistRow> {
   /// Lower-cased name, unique, so "Tech" and "tech" cannot both exist.
   final String nameKey;
   final DateTime createdAt;
-  const WatchlistRow({
-    required this.id,
-    required this.name,
-    required this.nameKey,
-    required this.createdAt,
-  });
+  const WatchlistRow({required this.id, required this.name, required this.nameKey, required this.createdAt});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -157,18 +118,10 @@ class WatchlistRow extends DataClass implements Insertable<WatchlistRow> {
   }
 
   WatchlistsCompanion toCompanion(bool nullToAbsent) {
-    return WatchlistsCompanion(
-      id: Value(id),
-      name: Value(name),
-      nameKey: Value(nameKey),
-      createdAt: Value(createdAt),
-    );
+    return WatchlistsCompanion(id: Value(id), name: Value(name), nameKey: Value(nameKey), createdAt: Value(createdAt));
   }
 
-  factory WatchlistRow.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory WatchlistRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return WatchlistRow(
       id: serializer.fromJson<int>(json['id']),
@@ -188,12 +141,7 @@ class WatchlistRow extends DataClass implements Insertable<WatchlistRow> {
     };
   }
 
-  WatchlistRow copyWith({
-    int? id,
-    String? name,
-    String? nameKey,
-    DateTime? createdAt,
-  }) => WatchlistRow(
+  WatchlistRow copyWith({int? id, String? name, String? nameKey, DateTime? createdAt}) => WatchlistRow(
     id: id ?? this.id,
     name: name ?? this.name,
     nameKey: nameKey ?? this.nameKey,
@@ -308,15 +256,12 @@ class WatchlistsCompanion extends UpdateCompanion<WatchlistRow> {
   }
 }
 
-class $WatchlistItemsTable extends WatchlistItems
-    with TableInfo<$WatchlistItemsTable, WatchlistItemRow> {
+class $WatchlistItemsTable extends WatchlistItems with TableInfo<$WatchlistItemsTable, WatchlistItemRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $WatchlistItemsTable(this.attachedDatabase, [this._alias]);
-  static const VerificationMeta _watchlistIdMeta = const VerificationMeta(
-    'watchlistId',
-  );
+  static const VerificationMeta _watchlistIdMeta = const VerificationMeta('watchlistId');
   @override
   late final GeneratedColumn<int> watchlistId = GeneratedColumn<int>(
     'watchlist_id',
@@ -324,9 +269,7 @@ class $WatchlistItemsTable extends WatchlistItems
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES watchlists (id) ON DELETE CASCADE',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES watchlists (id) ON DELETE CASCADE'),
   );
   static const VerificationMeta _symbolMeta = const VerificationMeta('symbol');
   @override
@@ -337,9 +280,7 @@ class $WatchlistItemsTable extends WatchlistItems
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _positionMeta = const VerificationMeta(
-    'position',
-  );
+  static const VerificationMeta _positionMeta = const VerificationMeta('position');
   @override
   late final GeneratedColumn<int> position = GeneratedColumn<int>(
     'position',
@@ -356,36 +297,21 @@ class $WatchlistItemsTable extends WatchlistItems
   String get actualTableName => $name;
   static const String $name = 'watchlist_items';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<WatchlistItemRow> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<WatchlistItemRow> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('watchlist_id')) {
-      context.handle(
-        _watchlistIdMeta,
-        watchlistId.isAcceptableOrUnknown(
-          data['watchlist_id']!,
-          _watchlistIdMeta,
-        ),
-      );
+      context.handle(_watchlistIdMeta, watchlistId.isAcceptableOrUnknown(data['watchlist_id']!, _watchlistIdMeta));
     } else if (isInserting) {
       context.missing(_watchlistIdMeta);
     }
     if (data.containsKey('symbol')) {
-      context.handle(
-        _symbolMeta,
-        symbol.isAcceptableOrUnknown(data['symbol']!, _symbolMeta),
-      );
+      context.handle(_symbolMeta, symbol.isAcceptableOrUnknown(data['symbol']!, _symbolMeta));
     } else if (isInserting) {
       context.missing(_symbolMeta);
     }
     if (data.containsKey('position')) {
-      context.handle(
-        _positionMeta,
-        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
-      );
+      context.handle(_positionMeta, position.isAcceptableOrUnknown(data['position']!, _positionMeta));
     } else if (isInserting) {
       context.missing(_positionMeta);
     }
@@ -398,18 +324,9 @@ class $WatchlistItemsTable extends WatchlistItems
   WatchlistItemRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return WatchlistItemRow(
-      watchlistId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}watchlist_id'],
-      )!,
-      symbol: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}symbol'],
-      )!,
-      position: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}position'],
-      )!,
+      watchlistId: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}watchlist_id'])!,
+      symbol: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}symbol'])!,
+      position: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}position'])!,
     );
   }
 
@@ -419,18 +336,13 @@ class $WatchlistItemsTable extends WatchlistItems
   }
 }
 
-class WatchlistItemRow extends DataClass
-    implements Insertable<WatchlistItemRow> {
+class WatchlistItemRow extends DataClass implements Insertable<WatchlistItemRow> {
   final int watchlistId;
   final String symbol;
 
   /// Display order within the watchlist, 0-based.
   final int position;
-  const WatchlistItemRow({
-    required this.watchlistId,
-    required this.symbol,
-    required this.position,
-  });
+  const WatchlistItemRow({required this.watchlistId, required this.symbol, required this.position});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -441,17 +353,10 @@ class WatchlistItemRow extends DataClass
   }
 
   WatchlistItemsCompanion toCompanion(bool nullToAbsent) {
-    return WatchlistItemsCompanion(
-      watchlistId: Value(watchlistId),
-      symbol: Value(symbol),
-      position: Value(position),
-    );
+    return WatchlistItemsCompanion(watchlistId: Value(watchlistId), symbol: Value(symbol), position: Value(position));
   }
 
-  factory WatchlistItemRow.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory WatchlistItemRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return WatchlistItemRow(
       watchlistId: serializer.fromJson<int>(json['watchlistId']),
@@ -469,20 +374,14 @@ class WatchlistItemRow extends DataClass
     };
   }
 
-  WatchlistItemRow copyWith({
-    int? watchlistId,
-    String? symbol,
-    int? position,
-  }) => WatchlistItemRow(
+  WatchlistItemRow copyWith({int? watchlistId, String? symbol, int? position}) => WatchlistItemRow(
     watchlistId: watchlistId ?? this.watchlistId,
     symbol: symbol ?? this.symbol,
     position: position ?? this.position,
   );
   WatchlistItemRow copyWithCompanion(WatchlistItemsCompanion data) {
     return WatchlistItemRow(
-      watchlistId: data.watchlistId.present
-          ? data.watchlistId.value
-          : this.watchlistId,
+      watchlistId: data.watchlistId.present ? data.watchlistId.value : this.watchlistId,
       symbol: data.symbol.present ? data.symbol.value : this.symbol,
       position: data.position.present ? data.position.value : this.position,
     );
@@ -601,9 +500,7 @@ class $WalletTable extends Wallet with TableInfo<$WalletTable, WalletRow> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _balancePaiseMeta = const VerificationMeta(
-    'balancePaise',
-  );
+  static const VerificationMeta _balancePaiseMeta = const VerificationMeta('balancePaise');
   @override
   late final GeneratedColumn<int> balancePaise = GeneratedColumn<int>(
     'balance_paise',
@@ -621,23 +518,14 @@ class $WalletTable extends Wallet with TableInfo<$WalletTable, WalletRow> {
   String get actualTableName => $name;
   static const String $name = 'wallet';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<WalletRow> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<WalletRow> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('balance_paise')) {
-      context.handle(
-        _balancePaiseMeta,
-        balancePaise.isAcceptableOrUnknown(
-          data['balance_paise']!,
-          _balancePaiseMeta,
-        ),
-      );
+      context.handle(_balancePaiseMeta, balancePaise.isAcceptableOrUnknown(data['balance_paise']!, _balancePaiseMeta));
     } else if (isInserting) {
       context.missing(_balancePaiseMeta);
     }
@@ -650,14 +538,8 @@ class $WalletTable extends Wallet with TableInfo<$WalletTable, WalletRow> {
   WalletRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return WalletRow(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      balancePaise: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}balance_paise'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      balancePaise: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}balance_paise'])!,
     );
   }
 
@@ -683,10 +565,7 @@ class WalletRow extends DataClass implements Insertable<WalletRow> {
     return WalletCompanion(id: Value(id), balancePaise: Value(balancePaise));
   }
 
-  factory WalletRow.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory WalletRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return WalletRow(
       id: serializer.fromJson<int>(json['id']),
@@ -696,22 +575,15 @@ class WalletRow extends DataClass implements Insertable<WalletRow> {
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{
-      'id': serializer.toJson<int>(id),
-      'balancePaise': serializer.toJson<int>(balancePaise),
-    };
+    return <String, dynamic>{'id': serializer.toJson<int>(id), 'balancePaise': serializer.toJson<int>(balancePaise)};
   }
 
-  WalletRow copyWith({int? id, int? balancePaise}) => WalletRow(
-    id: id ?? this.id,
-    balancePaise: balancePaise ?? this.balancePaise,
-  );
+  WalletRow copyWith({int? id, int? balancePaise}) =>
+      WalletRow(id: id ?? this.id, balancePaise: balancePaise ?? this.balancePaise);
   WalletRow copyWithCompanion(WalletCompanion data) {
     return WalletRow(
       id: data.id.present ? data.id.value : this.id,
-      balancePaise: data.balancePaise.present
-          ? data.balancePaise.value
-          : this.balancePaise,
+      balancePaise: data.balancePaise.present ? data.balancePaise.value : this.balancePaise,
     );
   }
 
@@ -728,38 +600,21 @@ class WalletRow extends DataClass implements Insertable<WalletRow> {
   int get hashCode => Object.hash(id, balancePaise);
   @override
   bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is WalletRow &&
-          other.id == this.id &&
-          other.balancePaise == this.balancePaise);
+      identical(this, other) || (other is WalletRow && other.id == this.id && other.balancePaise == this.balancePaise);
 }
 
 class WalletCompanion extends UpdateCompanion<WalletRow> {
   final Value<int> id;
   final Value<int> balancePaise;
-  const WalletCompanion({
-    this.id = const Value.absent(),
-    this.balancePaise = const Value.absent(),
-  });
-  WalletCompanion.insert({
-    this.id = const Value.absent(),
-    required int balancePaise,
-  }) : balancePaise = Value(balancePaise);
-  static Insertable<WalletRow> custom({
-    Expression<int>? id,
-    Expression<int>? balancePaise,
-  }) {
-    return RawValuesInsertable({
-      if (id != null) 'id': id,
-      if (balancePaise != null) 'balance_paise': balancePaise,
-    });
+  const WalletCompanion({this.id = const Value.absent(), this.balancePaise = const Value.absent()});
+  WalletCompanion.insert({this.id = const Value.absent(), required int balancePaise})
+    : balancePaise = Value(balancePaise);
+  static Insertable<WalletRow> custom({Expression<int>? id, Expression<int>? balancePaise}) {
+    return RawValuesInsertable({if (id != null) 'id': id, if (balancePaise != null) 'balance_paise': balancePaise});
   }
 
   WalletCompanion copyWith({Value<int>? id, Value<int>? balancePaise}) {
-    return WalletCompanion(
-      id: id ?? this.id,
-      balancePaise: balancePaise ?? this.balancePaise,
-    );
+    return WalletCompanion(id: id ?? this.id, balancePaise: balancePaise ?? this.balancePaise);
   }
 
   @override
@@ -784,8 +639,7 @@ class WalletCompanion extends UpdateCompanion<WalletRow> {
   }
 }
 
-class $HoldingsTable extends Holdings
-    with TableInfo<$HoldingsTable, HoldingRow> {
+class $HoldingsTable extends Holdings with TableInfo<$HoldingsTable, HoldingRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -799,9 +653,7 @@ class $HoldingsTable extends Holdings
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _quantityMeta = const VerificationMeta(
-    'quantity',
-  );
+  static const VerificationMeta _quantityMeta = const VerificationMeta('quantity');
   @override
   late final GeneratedColumn<int> quantity = GeneratedColumn<int>(
     'quantity',
@@ -811,9 +663,7 @@ class $HoldingsTable extends Holdings
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _investedPaiseMeta = const VerificationMeta(
-    'investedPaise',
-  );
+  static const VerificationMeta _investedPaiseMeta = const VerificationMeta('investedPaise');
   @override
   late final GeneratedColumn<int> investedPaise = GeneratedColumn<int>(
     'invested_paise',
@@ -831,35 +681,23 @@ class $HoldingsTable extends Holdings
   String get actualTableName => $name;
   static const String $name = 'holdings';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<HoldingRow> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<HoldingRow> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('symbol')) {
-      context.handle(
-        _symbolMeta,
-        symbol.isAcceptableOrUnknown(data['symbol']!, _symbolMeta),
-      );
+      context.handle(_symbolMeta, symbol.isAcceptableOrUnknown(data['symbol']!, _symbolMeta));
     } else if (isInserting) {
       context.missing(_symbolMeta);
     }
     if (data.containsKey('quantity')) {
-      context.handle(
-        _quantityMeta,
-        quantity.isAcceptableOrUnknown(data['quantity']!, _quantityMeta),
-      );
+      context.handle(_quantityMeta, quantity.isAcceptableOrUnknown(data['quantity']!, _quantityMeta));
     } else if (isInserting) {
       context.missing(_quantityMeta);
     }
     if (data.containsKey('invested_paise')) {
       context.handle(
         _investedPaiseMeta,
-        investedPaise.isAcceptableOrUnknown(
-          data['invested_paise']!,
-          _investedPaiseMeta,
-        ),
+        investedPaise.isAcceptableOrUnknown(data['invested_paise']!, _investedPaiseMeta),
       );
     } else if (isInserting) {
       context.missing(_investedPaiseMeta);
@@ -873,18 +711,9 @@ class $HoldingsTable extends Holdings
   HoldingRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return HoldingRow(
-      symbol: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}symbol'],
-      )!,
-      quantity: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}quantity'],
-      )!,
-      investedPaise: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}invested_paise'],
-      )!,
+      symbol: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}symbol'])!,
+      quantity: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}quantity'])!,
+      investedPaise: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}invested_paise'])!,
     );
   }
 
@@ -900,11 +729,7 @@ class HoldingRow extends DataClass implements Insertable<HoldingRow> {
 
   /// Total cost of the shares still held. Average cost is derived from it.
   final int investedPaise;
-  const HoldingRow({
-    required this.symbol,
-    required this.quantity,
-    required this.investedPaise,
-  });
+  const HoldingRow({required this.symbol, required this.quantity, required this.investedPaise});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -915,17 +740,10 @@ class HoldingRow extends DataClass implements Insertable<HoldingRow> {
   }
 
   HoldingsCompanion toCompanion(bool nullToAbsent) {
-    return HoldingsCompanion(
-      symbol: Value(symbol),
-      quantity: Value(quantity),
-      investedPaise: Value(investedPaise),
-    );
+    return HoldingsCompanion(symbol: Value(symbol), quantity: Value(quantity), investedPaise: Value(investedPaise));
   }
 
-  factory HoldingRow.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory HoldingRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return HoldingRow(
       symbol: serializer.fromJson<String>(json['symbol']),
@@ -943,19 +761,16 @@ class HoldingRow extends DataClass implements Insertable<HoldingRow> {
     };
   }
 
-  HoldingRow copyWith({String? symbol, int? quantity, int? investedPaise}) =>
-      HoldingRow(
-        symbol: symbol ?? this.symbol,
-        quantity: quantity ?? this.quantity,
-        investedPaise: investedPaise ?? this.investedPaise,
-      );
+  HoldingRow copyWith({String? symbol, int? quantity, int? investedPaise}) => HoldingRow(
+    symbol: symbol ?? this.symbol,
+    quantity: quantity ?? this.quantity,
+    investedPaise: investedPaise ?? this.investedPaise,
+  );
   HoldingRow copyWithCompanion(HoldingsCompanion data) {
     return HoldingRow(
       symbol: data.symbol.present ? data.symbol.value : this.symbol,
       quantity: data.quantity.present ? data.quantity.value : this.quantity,
-      investedPaise: data.investedPaise.present
-          ? data.investedPaise.value
-          : this.investedPaise,
+      investedPaise: data.investedPaise.present ? data.investedPaise.value : this.investedPaise,
     );
   }
 
@@ -1071,9 +886,7 @@ class $OrdersTable extends Orders with TableInfo<$OrdersTable, OrderRow> {
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _symbolMeta = const VerificationMeta('symbol');
   @override
@@ -1093,9 +906,7 @@ class $OrdersTable extends Orders with TableInfo<$OrdersTable, OrderRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _quantityMeta = const VerificationMeta(
-    'quantity',
-  );
+  static const VerificationMeta _quantityMeta = const VerificationMeta('quantity');
   @override
   late final GeneratedColumn<int> quantity = GeneratedColumn<int>(
     'quantity',
@@ -1105,9 +916,7 @@ class $OrdersTable extends Orders with TableInfo<$OrdersTable, OrderRow> {
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _pricePaiseMeta = const VerificationMeta(
-    'pricePaise',
-  );
+  static const VerificationMeta _pricePaiseMeta = const VerificationMeta('pricePaise');
   @override
   late final GeneratedColumn<int> pricePaise = GeneratedColumn<int>(
     'price_paise',
@@ -1116,9 +925,7 @@ class $OrdersTable extends Orders with TableInfo<$OrdersTable, OrderRow> {
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _valuePaiseMeta = const VerificationMeta(
-    'valuePaise',
-  );
+  static const VerificationMeta _valuePaiseMeta = const VerificationMeta('valuePaise');
   @override
   late final GeneratedColumn<int> valuePaise = GeneratedColumn<int>(
     'value_paise',
@@ -1127,9 +934,7 @@ class $OrdersTable extends Orders with TableInfo<$OrdersTable, OrderRow> {
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _realisedPnlPaiseMeta = const VerificationMeta(
-    'realisedPnlPaise',
-  );
+  static const VerificationMeta _realisedPnlPaiseMeta = const VerificationMeta('realisedPnlPaise');
   @override
   late final GeneratedColumn<int> realisedPnlPaise = GeneratedColumn<int>(
     'realised_pnl_paise',
@@ -1138,9 +943,7 @@ class $OrdersTable extends Orders with TableInfo<$OrdersTable, OrderRow> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _createdAtMeta = const VerificationMeta(
-    'createdAt',
-  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
   @override
   late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
     'created_at',
@@ -1166,69 +969,45 @@ class $OrdersTable extends Orders with TableInfo<$OrdersTable, OrderRow> {
   String get actualTableName => $name;
   static const String $name = 'orders';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<OrderRow> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<OrderRow> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('symbol')) {
-      context.handle(
-        _symbolMeta,
-        symbol.isAcceptableOrUnknown(data['symbol']!, _symbolMeta),
-      );
+      context.handle(_symbolMeta, symbol.isAcceptableOrUnknown(data['symbol']!, _symbolMeta));
     } else if (isInserting) {
       context.missing(_symbolMeta);
     }
     if (data.containsKey('side')) {
-      context.handle(
-        _sideMeta,
-        side.isAcceptableOrUnknown(data['side']!, _sideMeta),
-      );
+      context.handle(_sideMeta, side.isAcceptableOrUnknown(data['side']!, _sideMeta));
     } else if (isInserting) {
       context.missing(_sideMeta);
     }
     if (data.containsKey('quantity')) {
-      context.handle(
-        _quantityMeta,
-        quantity.isAcceptableOrUnknown(data['quantity']!, _quantityMeta),
-      );
+      context.handle(_quantityMeta, quantity.isAcceptableOrUnknown(data['quantity']!, _quantityMeta));
     } else if (isInserting) {
       context.missing(_quantityMeta);
     }
     if (data.containsKey('price_paise')) {
-      context.handle(
-        _pricePaiseMeta,
-        pricePaise.isAcceptableOrUnknown(data['price_paise']!, _pricePaiseMeta),
-      );
+      context.handle(_pricePaiseMeta, pricePaise.isAcceptableOrUnknown(data['price_paise']!, _pricePaiseMeta));
     } else if (isInserting) {
       context.missing(_pricePaiseMeta);
     }
     if (data.containsKey('value_paise')) {
-      context.handle(
-        _valuePaiseMeta,
-        valuePaise.isAcceptableOrUnknown(data['value_paise']!, _valuePaiseMeta),
-      );
+      context.handle(_valuePaiseMeta, valuePaise.isAcceptableOrUnknown(data['value_paise']!, _valuePaiseMeta));
     } else if (isInserting) {
       context.missing(_valuePaiseMeta);
     }
     if (data.containsKey('realised_pnl_paise')) {
       context.handle(
         _realisedPnlPaiseMeta,
-        realisedPnlPaise.isAcceptableOrUnknown(
-          data['realised_pnl_paise']!,
-          _realisedPnlPaiseMeta,
-        ),
+        realisedPnlPaise.isAcceptableOrUnknown(data['realised_pnl_paise']!, _realisedPnlPaiseMeta),
       );
     }
     if (data.containsKey('created_at')) {
-      context.handle(
-        _createdAtMeta,
-        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
-      );
+      context.handle(_createdAtMeta, createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
@@ -1241,38 +1020,17 @@ class $OrdersTable extends Orders with TableInfo<$OrdersTable, OrderRow> {
   OrderRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return OrderRow(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      symbol: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}symbol'],
-      )!,
-      side: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}side'],
-      )!,
-      quantity: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}quantity'],
-      )!,
-      pricePaise: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}price_paise'],
-      )!,
-      valuePaise: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}value_paise'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      symbol: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}symbol'])!,
+      side: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}side'])!,
+      quantity: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}quantity'])!,
+      pricePaise: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}price_paise'])!,
+      valuePaise: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}value_paise'])!,
       realisedPnlPaise: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}realised_pnl_paise'],
       ),
-      createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created_at'],
-      )!,
+      createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
     );
   }
 
@@ -1329,17 +1087,12 @@ class OrderRow extends DataClass implements Insertable<OrderRow> {
       quantity: Value(quantity),
       pricePaise: Value(pricePaise),
       valuePaise: Value(valuePaise),
-      realisedPnlPaise: realisedPnlPaise == null && nullToAbsent
-          ? const Value.absent()
-          : Value(realisedPnlPaise),
+      realisedPnlPaise: realisedPnlPaise == null && nullToAbsent ? const Value.absent() : Value(realisedPnlPaise),
       createdAt: Value(createdAt),
     );
   }
 
-  factory OrderRow.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory OrderRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return OrderRow(
       id: serializer.fromJson<int>(json['id']),
@@ -1383,9 +1136,7 @@ class OrderRow extends DataClass implements Insertable<OrderRow> {
     quantity: quantity ?? this.quantity,
     pricePaise: pricePaise ?? this.pricePaise,
     valuePaise: valuePaise ?? this.valuePaise,
-    realisedPnlPaise: realisedPnlPaise.present
-        ? realisedPnlPaise.value
-        : this.realisedPnlPaise,
+    realisedPnlPaise: realisedPnlPaise.present ? realisedPnlPaise.value : this.realisedPnlPaise,
     createdAt: createdAt ?? this.createdAt,
   );
   OrderRow copyWithCompanion(OrdersCompanion data) {
@@ -1394,15 +1145,9 @@ class OrderRow extends DataClass implements Insertable<OrderRow> {
       symbol: data.symbol.present ? data.symbol.value : this.symbol,
       side: data.side.present ? data.side.value : this.side,
       quantity: data.quantity.present ? data.quantity.value : this.quantity,
-      pricePaise: data.pricePaise.present
-          ? data.pricePaise.value
-          : this.pricePaise,
-      valuePaise: data.valuePaise.present
-          ? data.valuePaise.value
-          : this.valuePaise,
-      realisedPnlPaise: data.realisedPnlPaise.present
-          ? data.realisedPnlPaise.value
-          : this.realisedPnlPaise,
+      pricePaise: data.pricePaise.present ? data.pricePaise.value : this.pricePaise,
+      valuePaise: data.valuePaise.present ? data.valuePaise.value : this.valuePaise,
+      realisedPnlPaise: data.realisedPnlPaise.present ? data.realisedPnlPaise.value : this.realisedPnlPaise,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
     );
   }
@@ -1423,16 +1168,7 @@ class OrderRow extends DataClass implements Insertable<OrderRow> {
   }
 
   @override
-  int get hashCode => Object.hash(
-    id,
-    symbol,
-    side,
-    quantity,
-    pricePaise,
-    valuePaise,
-    realisedPnlPaise,
-    createdAt,
-  );
+  int get hashCode => Object.hash(id, symbol, side, quantity, pricePaise, valuePaise, realisedPnlPaise, createdAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1571,8 +1307,7 @@ class OrdersCompanion extends UpdateCompanion<OrderRow> {
   }
 }
 
-class $AppSettingsTable extends AppSettings
-    with TableInfo<$AppSettingsTable, AppSettingRow> {
+class $AppSettingsTable extends AppSettings with TableInfo<$AppSettingsTable, AppSettingRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -1603,25 +1338,16 @@ class $AppSettingsTable extends AppSettings
   String get actualTableName => $name;
   static const String $name = 'app_settings';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<AppSettingRow> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<AppSettingRow> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('key')) {
-      context.handle(
-        _keyMeta,
-        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
-      );
+      context.handle(_keyMeta, key.isAcceptableOrUnknown(data['key']!, _keyMeta));
     } else if (isInserting) {
       context.missing(_keyMeta);
     }
     if (data.containsKey('value')) {
-      context.handle(
-        _valueMeta,
-        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
-      );
+      context.handle(_valueMeta, value.isAcceptableOrUnknown(data['value']!, _valueMeta));
     } else if (isInserting) {
       context.missing(_valueMeta);
     }
@@ -1634,14 +1360,8 @@ class $AppSettingsTable extends AppSettings
   AppSettingRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return AppSettingRow(
-      key: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}key'],
-      )!,
-      value: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}value'],
-      )!,
+      key: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}key'])!,
+      value: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}value'])!,
     );
   }
 
@@ -1667,10 +1387,7 @@ class AppSettingRow extends DataClass implements Insertable<AppSettingRow> {
     return AppSettingsCompanion(key: Value(key), value: Value(value));
   }
 
-  factory AppSettingRow.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory AppSettingRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return AppSettingRow(
       key: serializer.fromJson<String>(json['key']),
@@ -1680,10 +1397,7 @@ class AppSettingRow extends DataClass implements Insertable<AppSettingRow> {
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{
-      'key': serializer.toJson<String>(key),
-      'value': serializer.toJson<String>(value),
-    };
+    return <String, dynamic>{'key': serializer.toJson<String>(key), 'value': serializer.toJson<String>(value)};
   }
 
   AppSettingRow copyWith({String? key, String? value}) =>
@@ -1708,10 +1422,7 @@ class AppSettingRow extends DataClass implements Insertable<AppSettingRow> {
   int get hashCode => Object.hash(key, value);
   @override
   bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is AppSettingRow &&
-          other.key == this.key &&
-          other.value == this.value);
+      identical(this, other) || (other is AppSettingRow && other.key == this.key && other.value == this.value);
 }
 
 class AppSettingsCompanion extends UpdateCompanion<AppSettingRow> {
@@ -1723,12 +1434,9 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingRow> {
     this.value = const Value.absent(),
     this.rowid = const Value.absent(),
   });
-  AppSettingsCompanion.insert({
-    required String key,
-    required String value,
-    this.rowid = const Value.absent(),
-  }) : key = Value(key),
-       value = Value(value);
+  AppSettingsCompanion.insert({required String key, required String value, this.rowid = const Value.absent()})
+    : key = Value(key),
+      value = Value(value);
   static Insertable<AppSettingRow> custom({
     Expression<String>? key,
     Expression<String>? value,
@@ -1741,16 +1449,8 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingRow> {
     });
   }
 
-  AppSettingsCompanion copyWith({
-    Value<String>? key,
-    Value<String>? value,
-    Value<int>? rowid,
-  }) {
-    return AppSettingsCompanion(
-      key: key ?? this.key,
-      value: value ?? this.value,
-      rowid: rowid ?? this.rowid,
-    );
+  AppSettingsCompanion copyWith({Value<String>? key, Value<String>? value, Value<int>? rowid}) {
+    return AppSettingsCompanion(key: key ?? this.key, value: value ?? this.value, rowid: rowid ?? this.rowid);
   }
 
   @override
@@ -1789,8 +1489,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $OrdersTable orders = $OrdersTable(this);
   late final $AppSettingsTable appSettings = $AppSettingsTable(this);
   @override
-  Iterable<TableInfo<Table, Object?>> get allTables =>
-      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  Iterable<TableInfo<Table, Object?>> get allTables => allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     watchlists,
@@ -1803,10 +1502,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
     WritePropagation(
-      on: TableUpdateQuery.onTableName(
-        'watchlists',
-        limitUpdateKind: UpdateKind.delete,
-      ),
+      on: TableUpdateQuery.onTableName('watchlists', limitUpdateKind: UpdateKind.delete),
       result: [TableUpdate('watchlist_items', kind: UpdateKind.delete)],
     ),
   ]);
@@ -1820,25 +1516,16 @@ typedef $$WatchlistsTableCreateCompanionBuilder =
       required DateTime createdAt,
     });
 typedef $$WatchlistsTableUpdateCompanionBuilder =
-    WatchlistsCompanion Function({
-      Value<int> id,
-      Value<String> name,
-      Value<String> nameKey,
-      Value<DateTime> createdAt,
-    });
+    WatchlistsCompanion Function({Value<int> id, Value<String> name, Value<String> nameKey, Value<DateTime> createdAt});
 
-final class $$WatchlistsTableReferences
-    extends BaseReferences<_$AppDatabase, $WatchlistsTable, WatchlistRow> {
+final class $$WatchlistsTableReferences extends BaseReferences<_$AppDatabase, $WatchlistsTable, WatchlistRow> {
   $$WatchlistsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$WatchlistItemsTable, List<WatchlistItemRow>>
-  _watchlistItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
-    db.watchlistItems,
-    aliasName: $_aliasNameGenerator(
-      db.watchlists.id,
-      db.watchlistItems.watchlistId,
-    ),
-  );
+  static MultiTypedResultKey<$WatchlistItemsTable, List<WatchlistItemRow>> _watchlistItemsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.watchlistItems,
+        aliasName: $_aliasNameGenerator(db.watchlists.id, db.watchlistItems.watchlistId),
+      );
 
   $$WatchlistItemsTableProcessedTableManager get watchlistItemsRefs {
     final manager = $$WatchlistItemsTableTableManager(
@@ -1847,14 +1534,11 @@ final class $$WatchlistsTableReferences
     ).filter((f) => f.watchlistId.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_watchlistItemsRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 }
 
-class $$WatchlistsTableFilterComposer
-    extends Composer<_$AppDatabase, $WatchlistsTable> {
+class $$WatchlistsTableFilterComposer extends Composer<_$AppDatabase, $WatchlistsTable> {
   $$WatchlistsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -1862,54 +1546,36 @@ class $$WatchlistsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get name => $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get nameKey => $composableBuilder(
-    column: $table.nameKey,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get nameKey =>
+      $composableBuilder(column: $table.nameKey, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
 
-  Expression<bool> watchlistItemsRefs(
-    Expression<bool> Function($$WatchlistItemsTableFilterComposer f) f,
-  ) {
+  Expression<bool> watchlistItemsRefs(Expression<bool> Function($$WatchlistItemsTableFilterComposer f) f) {
     final $$WatchlistItemsTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.watchlistItems,
       getReferencedColumn: (t) => t.watchlistId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$WatchlistItemsTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$WatchlistItemsTableFilterComposer(
             $db: $db,
             $table: $db.watchlistItems,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 }
 
-class $$WatchlistsTableOrderingComposer
-    extends Composer<_$AppDatabase, $WatchlistsTable> {
+class $$WatchlistsTableOrderingComposer extends Composer<_$AppDatabase, $WatchlistsTable> {
   $$WatchlistsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -1917,29 +1583,19 @@ class $$WatchlistsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get nameKey => $composableBuilder(
-    column: $table.nameKey,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get nameKey =>
+      $composableBuilder(column: $table.nameKey, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
 }
 
-class $$WatchlistsTableAnnotationComposer
-    extends Composer<_$AppDatabase, $WatchlistsTable> {
+class $$WatchlistsTableAnnotationComposer extends Composer<_$AppDatabase, $WatchlistsTable> {
   $$WatchlistsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -1947,17 +1603,13 @@ class $$WatchlistsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get name =>
-      $composableBuilder(column: $table.name, builder: (column) => column);
+  GeneratedColumn<String> get name => $composableBuilder(column: $table.name, builder: (column) => column);
 
-  GeneratedColumn<String> get nameKey =>
-      $composableBuilder(column: $table.nameKey, builder: (column) => column);
+  GeneratedColumn<String> get nameKey => $composableBuilder(column: $table.nameKey, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
   Expression<T> watchlistItemsRefs<T extends Object>(
     Expression<T> Function($$WatchlistItemsTableAnnotationComposer a) f,
@@ -1967,18 +1619,13 @@ class $$WatchlistsTableAnnotationComposer
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.watchlistItems,
       getReferencedColumn: (t) => t.watchlistId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$WatchlistItemsTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$WatchlistItemsTableAnnotationComposer(
             $db: $db,
             $table: $db.watchlistItems,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -2005,72 +1652,39 @@ class $$WatchlistsTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$WatchlistsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$WatchlistsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$WatchlistsTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$WatchlistsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$WatchlistsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$WatchlistsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<String> nameKey = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
-              }) => WatchlistsCompanion(
-                id: id,
-                name: name,
-                nameKey: nameKey,
-                createdAt: createdAt,
-              ),
+              }) => WatchlistsCompanion(id: id, name: name, nameKey: nameKey, createdAt: createdAt),
           createCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
                 required String name,
                 required String nameKey,
                 required DateTime createdAt,
-              }) => WatchlistsCompanion.insert(
-                id: id,
-                name: name,
-                nameKey: nameKey,
-                createdAt: createdAt,
-              ),
-          withReferenceMapper: (p0) => p0
-              .map(
-                (e) => (
-                  e.readTable(table),
-                  $$WatchlistsTableReferences(db, table, e),
-                ),
-              )
-              .toList(),
+              }) => WatchlistsCompanion.insert(id: id, name: name, nameKey: nameKey, createdAt: createdAt),
+          withReferenceMapper: (p0) =>
+              p0.map((e) => (e.readTable(table), $$WatchlistsTableReferences(db, table, e))).toList(),
           prefetchHooksCallback: ({watchlistItemsRefs = false}) {
             return PrefetchHooks(
               db: db,
-              explicitlyWatchedTables: [
-                if (watchlistItemsRefs) db.watchlistItems,
-              ],
+              explicitlyWatchedTables: [if (watchlistItemsRefs) db.watchlistItems],
               addJoins: null,
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (watchlistItemsRefs)
-                    await $_getPrefetchedData<
-                      WatchlistRow,
-                      $WatchlistsTable,
-                      WatchlistItemRow
-                    >(
+                    await $_getPrefetchedData<WatchlistRow, $WatchlistsTable, WatchlistItemRow>(
                       currentTable: table,
-                      referencedTable: $$WatchlistsTableReferences
-                          ._watchlistItemsRefsTable(db),
-                      managerFromTypedResult: (p0) =>
-                          $$WatchlistsTableReferences(
-                            db,
-                            table,
-                            p0,
-                          ).watchlistItemsRefs,
+                      referencedTable: $$WatchlistsTableReferences._watchlistItemsRefsTable(db),
+                      managerFromTypedResult: (p0) => $$WatchlistsTableReferences(db, table, p0).watchlistItemsRefs,
                       referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where(
-                            (e) => e.watchlistId == item.id,
-                          ),
+                          referencedItems.where((e) => e.watchlistId == item.id),
                       typedResults: items,
                     ),
                 ];
@@ -2111,36 +1725,23 @@ typedef $$WatchlistItemsTableUpdateCompanionBuilder =
     });
 
 final class $$WatchlistItemsTableReferences
-    extends
-        BaseReferences<_$AppDatabase, $WatchlistItemsTable, WatchlistItemRow> {
-  $$WatchlistItemsTableReferences(
-    super.$_db,
-    super.$_table,
-    super.$_typedResult,
-  );
+    extends BaseReferences<_$AppDatabase, $WatchlistItemsTable, WatchlistItemRow> {
+  $$WatchlistItemsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $WatchlistsTable _watchlistIdTable(_$AppDatabase db) =>
-      db.watchlists.createAlias(
-        $_aliasNameGenerator(db.watchlistItems.watchlistId, db.watchlists.id),
-      );
+      db.watchlists.createAlias($_aliasNameGenerator(db.watchlistItems.watchlistId, db.watchlists.id));
 
   $$WatchlistsTableProcessedTableManager get watchlistId {
     final $_column = $_itemColumn<int>('watchlist_id')!;
 
-    final manager = $$WatchlistsTableTableManager(
-      $_db,
-      $_db.watchlists,
-    ).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$WatchlistsTableTableManager($_db, $_db.watchlists).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_watchlistIdTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
   }
 }
 
-class $$WatchlistItemsTableFilterComposer
-    extends Composer<_$AppDatabase, $WatchlistItemsTable> {
+class $$WatchlistItemsTableFilterComposer extends Composer<_$AppDatabase, $WatchlistItemsTable> {
   $$WatchlistItemsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -2148,15 +1749,11 @@ class $$WatchlistItemsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get symbol => $composableBuilder(
-    column: $table.symbol,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get symbol =>
+      $composableBuilder(column: $table.symbol, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get position => $composableBuilder(
-    column: $table.position,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => ColumnFilters(column));
 
   $$WatchlistsTableFilterComposer get watchlistId {
     final $$WatchlistsTableFilterComposer composer = $composerBuilder(
@@ -2164,26 +1761,20 @@ class $$WatchlistItemsTableFilterComposer
       getCurrentColumn: (t) => t.watchlistId,
       referencedTable: $db.watchlists,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$WatchlistsTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$WatchlistsTableFilterComposer(
             $db: $db,
             $table: $db.watchlists,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$WatchlistItemsTableOrderingComposer
-    extends Composer<_$AppDatabase, $WatchlistItemsTable> {
+class $$WatchlistItemsTableOrderingComposer extends Composer<_$AppDatabase, $WatchlistItemsTable> {
   $$WatchlistItemsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -2191,15 +1782,11 @@ class $$WatchlistItemsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get symbol => $composableBuilder(
-    column: $table.symbol,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get symbol =>
+      $composableBuilder(column: $table.symbol, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get position => $composableBuilder(
-    column: $table.position,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => ColumnOrderings(column));
 
   $$WatchlistsTableOrderingComposer get watchlistId {
     final $$WatchlistsTableOrderingComposer composer = $composerBuilder(
@@ -2207,26 +1794,20 @@ class $$WatchlistItemsTableOrderingComposer
       getCurrentColumn: (t) => t.watchlistId,
       referencedTable: $db.watchlists,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$WatchlistsTableOrderingComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$WatchlistsTableOrderingComposer(
             $db: $db,
             $table: $db.watchlists,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$WatchlistItemsTableAnnotationComposer
-    extends Composer<_$AppDatabase, $WatchlistItemsTable> {
+class $$WatchlistItemsTableAnnotationComposer extends Composer<_$AppDatabase, $WatchlistItemsTable> {
   $$WatchlistItemsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -2234,11 +1815,9 @@ class $$WatchlistItemsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get symbol =>
-      $composableBuilder(column: $table.symbol, builder: (column) => column);
+  GeneratedColumn<String> get symbol => $composableBuilder(column: $table.symbol, builder: (column) => column);
 
-  GeneratedColumn<int> get position =>
-      $composableBuilder(column: $table.position, builder: (column) => column);
+  GeneratedColumn<int> get position => $composableBuilder(column: $table.position, builder: (column) => column);
 
   $$WatchlistsTableAnnotationComposer get watchlistId {
     final $$WatchlistsTableAnnotationComposer composer = $composerBuilder(
@@ -2246,18 +1825,13 @@ class $$WatchlistItemsTableAnnotationComposer
       getCurrentColumn: (t) => t.watchlistId,
       referencedTable: $db.watchlists,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$WatchlistsTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$WatchlistsTableAnnotationComposer(
             $db: $db,
             $table: $db.watchlists,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -2279,31 +1853,21 @@ class $$WatchlistItemsTableTableManager
           WatchlistItemRow,
           PrefetchHooks Function({bool watchlistId})
         > {
-  $$WatchlistItemsTableTableManager(
-    _$AppDatabase db,
-    $WatchlistItemsTable table,
-  ) : super(
+  $$WatchlistItemsTableTableManager(_$AppDatabase db, $WatchlistItemsTable table)
+    : super(
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$WatchlistItemsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$WatchlistItemsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$WatchlistItemsTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$WatchlistItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$WatchlistItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$WatchlistItemsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> watchlistId = const Value.absent(),
                 Value<String> symbol = const Value.absent(),
                 Value<int> position = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
-              }) => WatchlistItemsCompanion(
-                watchlistId: watchlistId,
-                symbol: symbol,
-                position: position,
-                rowid: rowid,
-              ),
+              }) => WatchlistItemsCompanion(watchlistId: watchlistId, symbol: symbol, position: position, rowid: rowid),
           createCompanionCallback:
               ({
                 required int watchlistId,
@@ -2316,14 +1880,8 @@ class $$WatchlistItemsTableTableManager
                 position: position,
                 rowid: rowid,
               ),
-          withReferenceMapper: (p0) => p0
-              .map(
-                (e) => (
-                  e.readTable(table),
-                  $$WatchlistItemsTableReferences(db, table, e),
-                ),
-              )
-              .toList(),
+          withReferenceMapper: (p0) =>
+              p0.map((e) => (e.readTable(table), $$WatchlistItemsTableReferences(db, table, e))).toList(),
           prefetchHooksCallback: ({watchlistId = false}) {
             return PrefetchHooks(
               db: db,
@@ -2349,12 +1907,8 @@ class $$WatchlistItemsTableTableManager
                           state.withJoin(
                                 currentTable: table,
                                 currentColumn: table.watchlistId,
-                                referencedTable: $$WatchlistItemsTableReferences
-                                    ._watchlistIdTable(db),
-                                referencedColumn:
-                                    $$WatchlistItemsTableReferences
-                                        ._watchlistIdTable(db)
-                                        .id,
+                                referencedTable: $$WatchlistItemsTableReferences._watchlistIdTable(db),
+                                referencedColumn: $$WatchlistItemsTableReferences._watchlistIdTable(db).id,
                               )
                               as T;
                     }
@@ -2384,13 +1938,10 @@ typedef $$WatchlistItemsTableProcessedTableManager =
       WatchlistItemRow,
       PrefetchHooks Function({bool watchlistId})
     >;
-typedef $$WalletTableCreateCompanionBuilder =
-    WalletCompanion Function({Value<int> id, required int balancePaise});
-typedef $$WalletTableUpdateCompanionBuilder =
-    WalletCompanion Function({Value<int> id, Value<int> balancePaise});
+typedef $$WalletTableCreateCompanionBuilder = WalletCompanion Function({Value<int> id, required int balancePaise});
+typedef $$WalletTableUpdateCompanionBuilder = WalletCompanion Function({Value<int> id, Value<int> balancePaise});
 
-class $$WalletTableFilterComposer
-    extends Composer<_$AppDatabase, $WalletTable> {
+class $$WalletTableFilterComposer extends Composer<_$AppDatabase, $WalletTable> {
   $$WalletTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -2398,19 +1949,13 @@ class $$WalletTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get balancePaise => $composableBuilder(
-    column: $table.balancePaise,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get balancePaise =>
+      $composableBuilder(column: $table.balancePaise, builder: (column) => ColumnFilters(column));
 }
 
-class $$WalletTableOrderingComposer
-    extends Composer<_$AppDatabase, $WalletTable> {
+class $$WalletTableOrderingComposer extends Composer<_$AppDatabase, $WalletTable> {
   $$WalletTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -2418,19 +1963,13 @@ class $$WalletTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get balancePaise => $composableBuilder(
-    column: $table.balancePaise,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get balancePaise =>
+      $composableBuilder(column: $table.balancePaise, builder: (column) => ColumnOrderings(column));
 }
 
-class $$WalletTableAnnotationComposer
-    extends Composer<_$AppDatabase, $WalletTable> {
+class $$WalletTableAnnotationComposer extends Composer<_$AppDatabase, $WalletTable> {
   $$WalletTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -2438,13 +1977,9 @@ class $$WalletTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<int> get balancePaise => $composableBuilder(
-    column: $table.balancePaise,
-    builder: (column) => column,
-  );
+  GeneratedColumn<int> get balancePaise => $composableBuilder(column: $table.balancePaise, builder: (column) => column);
 }
 
 class $$WalletTableTableManager
@@ -2467,25 +2002,15 @@ class $$WalletTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$WalletTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$WalletTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$WalletTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$WalletTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$WalletTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$WalletTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
-              ({
-                Value<int> id = const Value.absent(),
-                Value<int> balancePaise = const Value.absent(),
-              }) => WalletCompanion(id: id, balancePaise: balancePaise),
-          createCompanionCallback:
-              ({
-                Value<int> id = const Value.absent(),
-                required int balancePaise,
-              }) => WalletCompanion.insert(id: id, balancePaise: balancePaise),
-          withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
-              .toList(),
+              ({Value<int> id = const Value.absent(), Value<int> balancePaise = const Value.absent()}) =>
+                  WalletCompanion(id: id, balancePaise: balancePaise),
+          createCompanionCallback: ({Value<int> id = const Value.absent(), required int balancePaise}) =>
+              WalletCompanion.insert(id: id, balancePaise: balancePaise),
+          withReferenceMapper: (p0) => p0.map((e) => (e.readTable(table), BaseReferences(db, table, e))).toList(),
           prefetchHooksCallback: null,
         ),
       );
@@ -2513,15 +2038,9 @@ typedef $$HoldingsTableCreateCompanionBuilder =
       Value<int> rowid,
     });
 typedef $$HoldingsTableUpdateCompanionBuilder =
-    HoldingsCompanion Function({
-      Value<String> symbol,
-      Value<int> quantity,
-      Value<int> investedPaise,
-      Value<int> rowid,
-    });
+    HoldingsCompanion Function({Value<String> symbol, Value<int> quantity, Value<int> investedPaise, Value<int> rowid});
 
-class $$HoldingsTableFilterComposer
-    extends Composer<_$AppDatabase, $HoldingsTable> {
+class $$HoldingsTableFilterComposer extends Composer<_$AppDatabase, $HoldingsTable> {
   $$HoldingsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -2529,24 +2048,17 @@ class $$HoldingsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get symbol => $composableBuilder(
-    column: $table.symbol,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get symbol =>
+      $composableBuilder(column: $table.symbol, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get quantity => $composableBuilder(
-    column: $table.quantity,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get quantity =>
+      $composableBuilder(column: $table.quantity, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get investedPaise => $composableBuilder(
-    column: $table.investedPaise,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get investedPaise =>
+      $composableBuilder(column: $table.investedPaise, builder: (column) => ColumnFilters(column));
 }
 
-class $$HoldingsTableOrderingComposer
-    extends Composer<_$AppDatabase, $HoldingsTable> {
+class $$HoldingsTableOrderingComposer extends Composer<_$AppDatabase, $HoldingsTable> {
   $$HoldingsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -2554,24 +2066,17 @@ class $$HoldingsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get symbol => $composableBuilder(
-    column: $table.symbol,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get symbol =>
+      $composableBuilder(column: $table.symbol, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get quantity => $composableBuilder(
-    column: $table.quantity,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get quantity =>
+      $composableBuilder(column: $table.quantity, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get investedPaise => $composableBuilder(
-    column: $table.investedPaise,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get investedPaise =>
+      $composableBuilder(column: $table.investedPaise, builder: (column) => ColumnOrderings(column));
 }
 
-class $$HoldingsTableAnnotationComposer
-    extends Composer<_$AppDatabase, $HoldingsTable> {
+class $$HoldingsTableAnnotationComposer extends Composer<_$AppDatabase, $HoldingsTable> {
   $$HoldingsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -2579,16 +2084,12 @@ class $$HoldingsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get symbol =>
-      $composableBuilder(column: $table.symbol, builder: (column) => column);
+  GeneratedColumn<String> get symbol => $composableBuilder(column: $table.symbol, builder: (column) => column);
 
-  GeneratedColumn<int> get quantity =>
-      $composableBuilder(column: $table.quantity, builder: (column) => column);
+  GeneratedColumn<int> get quantity => $composableBuilder(column: $table.quantity, builder: (column) => column);
 
-  GeneratedColumn<int> get investedPaise => $composableBuilder(
-    column: $table.investedPaise,
-    builder: (column) => column,
-  );
+  GeneratedColumn<int> get investedPaise =>
+      $composableBuilder(column: $table.investedPaise, builder: (column) => column);
 }
 
 class $$HoldingsTableTableManager
@@ -2602,10 +2103,7 @@ class $$HoldingsTableTableManager
           $$HoldingsTableAnnotationComposer,
           $$HoldingsTableCreateCompanionBuilder,
           $$HoldingsTableUpdateCompanionBuilder,
-          (
-            HoldingRow,
-            BaseReferences<_$AppDatabase, $HoldingsTable, HoldingRow>,
-          ),
+          (HoldingRow, BaseReferences<_$AppDatabase, $HoldingsTable, HoldingRow>),
           HoldingRow,
           PrefetchHooks Function()
         > {
@@ -2614,24 +2112,16 @@ class $$HoldingsTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$HoldingsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$HoldingsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$HoldingsTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$HoldingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$HoldingsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$HoldingsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> symbol = const Value.absent(),
                 Value<int> quantity = const Value.absent(),
                 Value<int> investedPaise = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
-              }) => HoldingsCompanion(
-                symbol: symbol,
-                quantity: quantity,
-                investedPaise: investedPaise,
-                rowid: rowid,
-              ),
+              }) => HoldingsCompanion(symbol: symbol, quantity: quantity, investedPaise: investedPaise, rowid: rowid),
           createCompanionCallback:
               ({
                 required String symbol,
@@ -2644,9 +2134,7 @@ class $$HoldingsTableTableManager
                 investedPaise: investedPaise,
                 rowid: rowid,
               ),
-          withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
-              .toList(),
+          withReferenceMapper: (p0) => p0.map((e) => (e.readTable(table), BaseReferences(db, table, e))).toList(),
           prefetchHooksCallback: null,
         ),
       );
@@ -2689,8 +2177,7 @@ typedef $$OrdersTableUpdateCompanionBuilder =
       Value<DateTime> createdAt,
     });
 
-class $$OrdersTableFilterComposer
-    extends Composer<_$AppDatabase, $OrdersTable> {
+class $$OrdersTableFilterComposer extends Composer<_$AppDatabase, $OrdersTable> {
   $$OrdersTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -2698,49 +2185,30 @@ class $$OrdersTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get symbol => $composableBuilder(
-    column: $table.symbol,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get symbol =>
+      $composableBuilder(column: $table.symbol, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get side => $composableBuilder(
-    column: $table.side,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get side => $composableBuilder(column: $table.side, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get quantity => $composableBuilder(
-    column: $table.quantity,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get quantity =>
+      $composableBuilder(column: $table.quantity, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get pricePaise => $composableBuilder(
-    column: $table.pricePaise,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get pricePaise =>
+      $composableBuilder(column: $table.pricePaise, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get valuePaise => $composableBuilder(
-    column: $table.valuePaise,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get valuePaise =>
+      $composableBuilder(column: $table.valuePaise, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get realisedPnlPaise => $composableBuilder(
-    column: $table.realisedPnlPaise,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get realisedPnlPaise =>
+      $composableBuilder(column: $table.realisedPnlPaise, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
 }
 
-class $$OrdersTableOrderingComposer
-    extends Composer<_$AppDatabase, $OrdersTable> {
+class $$OrdersTableOrderingComposer extends Composer<_$AppDatabase, $OrdersTable> {
   $$OrdersTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -2748,49 +2216,31 @@ class $$OrdersTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get symbol => $composableBuilder(
-    column: $table.symbol,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get symbol =>
+      $composableBuilder(column: $table.symbol, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get side => $composableBuilder(
-    column: $table.side,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get side =>
+      $composableBuilder(column: $table.side, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get quantity => $composableBuilder(
-    column: $table.quantity,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get quantity =>
+      $composableBuilder(column: $table.quantity, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get pricePaise => $composableBuilder(
-    column: $table.pricePaise,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get pricePaise =>
+      $composableBuilder(column: $table.pricePaise, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get valuePaise => $composableBuilder(
-    column: $table.valuePaise,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get valuePaise =>
+      $composableBuilder(column: $table.valuePaise, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get realisedPnlPaise => $composableBuilder(
-    column: $table.realisedPnlPaise,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get realisedPnlPaise =>
+      $composableBuilder(column: $table.realisedPnlPaise, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
 }
 
-class $$OrdersTableAnnotationComposer
-    extends Composer<_$AppDatabase, $OrdersTable> {
+class $$OrdersTableAnnotationComposer extends Composer<_$AppDatabase, $OrdersTable> {
   $$OrdersTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -2798,35 +2248,22 @@ class $$OrdersTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get symbol =>
-      $composableBuilder(column: $table.symbol, builder: (column) => column);
+  GeneratedColumn<String> get symbol => $composableBuilder(column: $table.symbol, builder: (column) => column);
 
-  GeneratedColumn<String> get side =>
-      $composableBuilder(column: $table.side, builder: (column) => column);
+  GeneratedColumn<String> get side => $composableBuilder(column: $table.side, builder: (column) => column);
 
-  GeneratedColumn<int> get quantity =>
-      $composableBuilder(column: $table.quantity, builder: (column) => column);
+  GeneratedColumn<int> get quantity => $composableBuilder(column: $table.quantity, builder: (column) => column);
 
-  GeneratedColumn<int> get pricePaise => $composableBuilder(
-    column: $table.pricePaise,
-    builder: (column) => column,
-  );
+  GeneratedColumn<int> get pricePaise => $composableBuilder(column: $table.pricePaise, builder: (column) => column);
 
-  GeneratedColumn<int> get valuePaise => $composableBuilder(
-    column: $table.valuePaise,
-    builder: (column) => column,
-  );
+  GeneratedColumn<int> get valuePaise => $composableBuilder(column: $table.valuePaise, builder: (column) => column);
 
-  GeneratedColumn<int> get realisedPnlPaise => $composableBuilder(
-    column: $table.realisedPnlPaise,
-    builder: (column) => column,
-  );
+  GeneratedColumn<int> get realisedPnlPaise =>
+      $composableBuilder(column: $table.realisedPnlPaise, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
 }
 
 class $$OrdersTableTableManager
@@ -2849,12 +2286,9 @@ class $$OrdersTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$OrdersTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$OrdersTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$OrdersTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$OrdersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$OrdersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$OrdersTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -2895,9 +2329,7 @@ class $$OrdersTableTableManager
                 realisedPnlPaise: realisedPnlPaise,
                 createdAt: createdAt,
               ),
-          withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
-              .toList(),
+          withReferenceMapper: (p0) => p0.map((e) => (e.readTable(table), BaseReferences(db, table, e))).toList(),
           prefetchHooksCallback: null,
         ),
       );
@@ -2918,20 +2350,11 @@ typedef $$OrdersTableProcessedTableManager =
       PrefetchHooks Function()
     >;
 typedef $$AppSettingsTableCreateCompanionBuilder =
-    AppSettingsCompanion Function({
-      required String key,
-      required String value,
-      Value<int> rowid,
-    });
+    AppSettingsCompanion Function({required String key, required String value, Value<int> rowid});
 typedef $$AppSettingsTableUpdateCompanionBuilder =
-    AppSettingsCompanion Function({
-      Value<String> key,
-      Value<String> value,
-      Value<int> rowid,
-    });
+    AppSettingsCompanion Function({Value<String> key, Value<String> value, Value<int> rowid});
 
-class $$AppSettingsTableFilterComposer
-    extends Composer<_$AppDatabase, $AppSettingsTable> {
+class $$AppSettingsTableFilterComposer extends Composer<_$AppDatabase, $AppSettingsTable> {
   $$AppSettingsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -2939,19 +2362,13 @@ class $$AppSettingsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get key => $composableBuilder(
-    column: $table.key,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get key => $composableBuilder(column: $table.key, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get value => $composableBuilder(
-    column: $table.value,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => ColumnFilters(column));
 }
 
-class $$AppSettingsTableOrderingComposer
-    extends Composer<_$AppDatabase, $AppSettingsTable> {
+class $$AppSettingsTableOrderingComposer extends Composer<_$AppDatabase, $AppSettingsTable> {
   $$AppSettingsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -2959,19 +2376,14 @@ class $$AppSettingsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get key => $composableBuilder(
-    column: $table.key,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get value => $composableBuilder(
-    column: $table.value,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => ColumnOrderings(column));
 }
 
-class $$AppSettingsTableAnnotationComposer
-    extends Composer<_$AppDatabase, $AppSettingsTable> {
+class $$AppSettingsTableAnnotationComposer extends Composer<_$AppDatabase, $AppSettingsTable> {
   $$AppSettingsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -2979,11 +2391,9 @@ class $$AppSettingsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get key =>
-      $composableBuilder(column: $table.key, builder: (column) => column);
+  GeneratedColumn<String> get key => $composableBuilder(column: $table.key, builder: (column) => column);
 
-  GeneratedColumn<String> get value =>
-      $composableBuilder(column: $table.value, builder: (column) => column);
+  GeneratedColumn<String> get value => $composableBuilder(column: $table.value, builder: (column) => column);
 }
 
 class $$AppSettingsTableTableManager
@@ -2997,10 +2407,7 @@ class $$AppSettingsTableTableManager
           $$AppSettingsTableAnnotationComposer,
           $$AppSettingsTableCreateCompanionBuilder,
           $$AppSettingsTableUpdateCompanionBuilder,
-          (
-            AppSettingRow,
-            BaseReferences<_$AppDatabase, $AppSettingsTable, AppSettingRow>,
-          ),
+          (AppSettingRow, BaseReferences<_$AppDatabase, $AppSettingsTable, AppSettingRow>),
           AppSettingRow,
           PrefetchHooks Function()
         > {
@@ -3009,12 +2416,9 @@ class $$AppSettingsTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$AppSettingsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$AppSettingsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$AppSettingsTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$AppSettingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$AppSettingsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$AppSettingsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> key = const Value.absent(),
@@ -3022,18 +2426,9 @@ class $$AppSettingsTableTableManager
                 Value<int> rowid = const Value.absent(),
               }) => AppSettingsCompanion(key: key, value: value, rowid: rowid),
           createCompanionCallback:
-              ({
-                required String key,
-                required String value,
-                Value<int> rowid = const Value.absent(),
-              }) => AppSettingsCompanion.insert(
-                key: key,
-                value: value,
-                rowid: rowid,
-              ),
-          withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
-              .toList(),
+              ({required String key, required String value, Value<int> rowid = const Value.absent()}) =>
+                  AppSettingsCompanion.insert(key: key, value: value, rowid: rowid),
+          withReferenceMapper: (p0) => p0.map((e) => (e.readTable(table), BaseReferences(db, table, e))).toList(),
           prefetchHooksCallback: null,
         ),
       );
@@ -3049,10 +2444,7 @@ typedef $$AppSettingsTableProcessedTableManager =
       $$AppSettingsTableAnnotationComposer,
       $$AppSettingsTableCreateCompanionBuilder,
       $$AppSettingsTableUpdateCompanionBuilder,
-      (
-        AppSettingRow,
-        BaseReferences<_$AppDatabase, $AppSettingsTable, AppSettingRow>,
-      ),
+      (AppSettingRow, BaseReferences<_$AppDatabase, $AppSettingsTable, AppSettingRow>),
       AppSettingRow,
       PrefetchHooks Function()
     >;
@@ -3060,16 +2452,10 @@ typedef $$AppSettingsTableProcessedTableManager =
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
-  $$WatchlistsTableTableManager get watchlists =>
-      $$WatchlistsTableTableManager(_db, _db.watchlists);
-  $$WatchlistItemsTableTableManager get watchlistItems =>
-      $$WatchlistItemsTableTableManager(_db, _db.watchlistItems);
-  $$WalletTableTableManager get wallet =>
-      $$WalletTableTableManager(_db, _db.wallet);
-  $$HoldingsTableTableManager get holdings =>
-      $$HoldingsTableTableManager(_db, _db.holdings);
-  $$OrdersTableTableManager get orders =>
-      $$OrdersTableTableManager(_db, _db.orders);
-  $$AppSettingsTableTableManager get appSettings =>
-      $$AppSettingsTableTableManager(_db, _db.appSettings);
+  $$WatchlistsTableTableManager get watchlists => $$WatchlistsTableTableManager(_db, _db.watchlists);
+  $$WatchlistItemsTableTableManager get watchlistItems => $$WatchlistItemsTableTableManager(_db, _db.watchlistItems);
+  $$WalletTableTableManager get wallet => $$WalletTableTableManager(_db, _db.wallet);
+  $$HoldingsTableTableManager get holdings => $$HoldingsTableTableManager(_db, _db.holdings);
+  $$OrdersTableTableManager get orders => $$OrdersTableTableManager(_db, _db.orders);
+  $$AppSettingsTableTableManager get appSettings => $$AppSettingsTableTableManager(_db, _db.appSettings);
 }

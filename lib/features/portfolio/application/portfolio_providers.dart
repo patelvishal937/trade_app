@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/database_provider.dart';
 import '../../../market/application/market_providers.dart';
+import '../../../market/domain/quote.dart';
 import '../data/drift_holdings_repository.dart';
 import '../domain/build_portfolio_snapshot.dart';
 import '../domain/holding.dart';
@@ -25,17 +26,33 @@ class HoldingsSortNotifier extends Notifier<HoldingsSort> {
 
 final holdingsSortProvider = NotifierProvider<HoldingsSortNotifier, HoldingsSort>(HoldingsSortNotifier.new);
 
-/// The portfolio valued at the latest prices. Recomputed on every tick, which
-/// is cheap for a handful of holdings; the providers below narrow it so each
-/// widget rebuilds only when its own numbers change.
-final portfolioSnapshotProvider = Provider<AsyncValue<PortfolioSnapshot>>((ref) {
-  final holdings = ref.watch(holdingsProvider);
-  final quotes = ref.watch(quoteStoreProvider);
-  final sort = ref.watch(holdingsSortProvider);
-  return holdings.whenData(
+/// The portfolio valued at the latest prices. The providers below narrow it so
+/// each widget rebuilds only when its own numbers change.
+///
+/// Prices are pushed in with `listen`, so the snapshot is recomputed the
+/// moment a tick arrives (cheap for a handful of holdings). It is never left
+/// stale for a widget to recompute lazily in the middle of a build.
+class PortfolioSnapshotNotifier extends Notifier<AsyncValue<PortfolioSnapshot>> {
+  @override
+  AsyncValue<PortfolioSnapshot> build() {
+    final holdings = ref.watch(holdingsProvider);
+    final sort = ref.watch(holdingsSortProvider);
+    ref.listen(quoteStoreProvider, (_, quotes) => state = _value(holdings, quotes, sort));
+    return _value(holdings, ref.read(quoteStoreProvider), sort);
+  }
+
+  static AsyncValue<PortfolioSnapshot> _value(
+    AsyncValue<List<Holding>> holdings,
+    Map<String, Quote> quotes,
+    HoldingsSort sort,
+  ) => holdings.whenData(
     (list) => const BuildPortfolioSnapshot()(holdings: list, priceOf: (symbol) => quotes[symbol]?.ltp, sort: sort),
   );
-});
+}
+
+final portfolioSnapshotProvider = NotifierProvider<PortfolioSnapshotNotifier, AsyncValue<PortfolioSnapshot>>(
+  PortfolioSnapshotNotifier.new,
+);
 
 /// The row order. Changes only when rows swap places, not on every tick.
 final holdingSymbolsProvider = Provider<AsyncValue<SymbolOrder>>(
