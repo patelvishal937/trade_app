@@ -263,7 +263,8 @@ The app uses go_router 17 with a `StatefulShellRoute.indexedStack`:
 |---|---|---|
 | Unit | `Money`, formatting, `OrderValidator`, `PlaceOrder`, `BuildPortfolioSnapshot`, `WatchlistName`, mock feed, `QuoteStore` isolation | Plain Dart; hand-written fakes for the repository interfaces. |
 | Repository | Trade ledger (buy, average cost, partial and full sell, rollback, history), watchlist repository | drift on `NativeDatabase.memory()`. |
-| Widget | Markets tick update and navigation; ticket inline errors, live balance warning, live value, double-tap guard and confirmation; starter watchlist, swipe-remove with Undo, duplicate name dialog | The real `TradeApp` with an in-memory database and `FakeMarketDataSource` (`test/support/test_app.dart`). |
+| Widget | Markets tick update and navigation; ticket inline errors, live balance warning, live value, double-tap guard and confirmation; starter watchlist, swipe-remove with Undo, duplicate name dialog; Holdings under a tick burst and its empty state | The real `TradeApp` with an in-memory database and `FakeMarketDataSource` (`test/support/test_app.dart`). |
+| Performance | Frame build and raster times on Markets, Watchlists and Holdings at 100 ticks/s | `integration_test/stress_perf_test.dart` with `flutter drive --profile`; results in the README. |
 
 A note for widget tests with drift: the in-memory database runs synchronously on the test isolate, so fake-async `pump`s are enough and `runAsync` isn't needed. Closing the database, however, waits on timers, so `TestApp.dispose` pumps the clock while the close completes.
 
@@ -287,6 +288,6 @@ Trading real money is a larger step. `TradeLedger` would become a broker order c
 
 - **Consolidated files:** trading's three interfaces live in one file (`trading_repositories.dart`), and their drift implementations in another (`drift_trading_repositories.dart`). The two watchlist use cases share `watchlist_use_cases.dart`. Each is small, so one file per class would be noise.
 - **Not saved:** the feed rate and the holdings sort are not saved. The brief asks for saved watchlists, wallet, orders and holdings. Saving these two settings would be a two-line change through `SettingsRepository`.
-- **Frame timing:** the 100 ticks/s stress preset was run on the iOS Simulator in debug mode without errors, but frame timing hasn't been measured in a profile build on a physical device.
-- **Riverpod assertion:** once, right after several hot reloads, Riverpod reported "markNeedsBuild called during build" from `PortfolioSummaryCard`. It hasn't recurred after a restart. If it shows up in normal use, the fix is to have the Holdings screen read the summary and the row order from one provider.
-- **Versions:** go_router is 17.5 and drift 2.31, the newest that resolve on Flutter 3.38's pinned `meta`. `pubspec.yaml` explains the pin.
+- **Frame timing:** measured in a profile build on macOS under the Stress preset (100 ticks/s): no missed frames on Markets, Watchlists or Holdings, with a worst frame of 3.6 ms build and 5.9 ms raster (see the README for the table and command). It hasn't yet been measured on a low-end physical phone.
+- **Eager portfolio snapshot:** once, after several hot reloads, Riverpod reported "markNeedsBuild called during build" from `PortfolioSummaryCard`, because the derived snapshot provider was first built while a row was building. `portfolioSnapshotProvider` is now a `Notifier` that listens to the quote store and pushes a new snapshot, so it is never computed lazily mid-build. A widget test drives the Holdings screen through a tick burst to guard it.
+- **Versions:** go_router is 17.5 and drift 2.31, the newest that resolve on Flutter 3.38's pinned `meta`.
