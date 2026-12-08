@@ -58,67 +58,76 @@ class _TicketScreenState extends ConsumerState<TicketScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text('${state.side.label} ${widget.symbol}')),
-      body: ListView(
-        padding: const EdgeInsets.all(AppDimens.gutter),
+      // The button lives in the body, not bottomNavigationBar, so it rides
+      // above the keyboard instead of being hidden by it.
+      body: Column(
         children: [
-          _TicketHeader(symbol: widget.symbol),
-          const SizedBox(height: AppDimens.gutter + AppDimens.gap),
-          SegmentedButton<OrderSide>(
-            segments: const [
-              ButtonSegment(value: OrderSide.buy, label: Text('Buy')),
-              ButtonSegment(value: OrderSide.sell, label: Text('Sell')),
-            ],
-            selected: {state.side},
-            showSelectedIcon: false,
-            style: SegmentedButton.styleFrom(
-              selectedBackgroundColor: sideColor.withValues(alpha: 0.18),
-              selectedForegroundColor: sideColor,
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.all(AppDimens.gutter),
+              children: [
+                _TicketHeader(symbol: widget.symbol),
+                const SizedBox(height: AppDimens.gutter + AppDimens.gap),
+                SegmentedButton<OrderSide>(
+                  segments: const [
+                    ButtonSegment(value: OrderSide.buy, label: Text('Buy')),
+                    ButtonSegment(value: OrderSide.sell, label: Text('Sell')),
+                  ],
+                  selected: {state.side},
+                  showSelectedIcon: false,
+                  style: SegmentedButton.styleFrom(
+                    selectedBackgroundColor: sideColor.withValues(alpha: 0.18),
+                    selectedForegroundColor: sideColor,
+                  ),
+                  onSelectionChanged: state.submitting ? null : (selection) => controller.setSide(selection.first),
+                ),
+                const SizedBox(height: AppDimens.gutter + AppDimens.gap),
+                TextField(
+                  key: const ValueKey('quantity'),
+                  controller: _quantity,
+                  autofocus: true,
+                  enabled: !state.submitting,
+                  keyboardType: TextInputType.number,
+                  textInputAction: TextInputAction.done,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(7)],
+                  style: AppTextStyles.figureLarge,
+                  decoration: InputDecoration(
+                    labelText: 'Quantity',
+                    hintText: '0',
+                    suffixText: 'shares',
+                    errorText: state.error,
+                    errorMaxLines: 3,
+                  ),
+                  onChanged: (_) => controller.clearError(),
+                  onSubmitted: (_) => _submit(),
+                ),
+                const SizedBox(height: AppDimens.gutter),
+                ValueListenableBuilder<TextEditingValue>(
+                  valueListenable: _quantity,
+                  builder: (context, value, _) =>
+                      _OrderSummary(symbol: widget.symbol, side: state.side, quantityText: value.text),
+                ),
+              ],
             ),
-            onSelectionChanged: state.submitting ? null : (selection) => controller.setSide(selection.first),
           ),
-          const SizedBox(height: AppDimens.gutter + AppDimens.gap),
-          TextField(
-            key: const ValueKey('quantity'),
-            controller: _quantity,
-            autofocus: true,
-            enabled: !state.submitting,
-            keyboardType: TextInputType.number,
-            textInputAction: TextInputAction.done,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(7)],
-            style: AppTextStyles.figureLarge,
-            decoration: InputDecoration(
-              labelText: 'Quantity',
-              hintText: '0',
-              suffixText: 'shares',
-              errorText: state.error,
-              errorMaxLines: 3,
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(AppDimens.gutter),
+              child: SizedBox(
+                width: double.infinity,
+                height: 52,
+                child: FilledButton(
+                  key: const ValueKey('submit'),
+                  style: FilledButton.styleFrom(backgroundColor: sideColor, foregroundColor: Colors.white),
+                  onPressed: state.submitting ? null : _submit,
+                  child: state.submitting
+                      ? const SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.5))
+                      : Text('${state.side.label} ${widget.symbol}', style: const TextStyle(fontSize: 16)),
+                ),
+              ),
             ),
-            onChanged: (_) => controller.clearError(),
-            onSubmitted: (_) => _submit(),
-          ),
-          const SizedBox(height: AppDimens.gutter),
-          ValueListenableBuilder<TextEditingValue>(
-            valueListenable: _quantity,
-            builder: (context, value, _) =>
-                _OrderSummary(symbol: widget.symbol, side: state.side, quantityText: value.text),
           ),
         ],
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppDimens.gutter),
-          child: SizedBox(
-            height: 52,
-            child: FilledButton(
-              key: const ValueKey('submit'),
-              style: FilledButton.styleFrom(backgroundColor: sideColor, foregroundColor: Colors.white),
-              onPressed: state.submitting ? null : _submit,
-              child: state.submitting
-                  ? const SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.5))
-                  : Text('${state.side.label} ${widget.symbol}', style: const TextStyle(fontSize: 16)),
-            ),
-          ),
-        ),
       ),
     );
   }
