@@ -12,14 +12,21 @@ void main() {
   late CreateWatchlist create;
   late RenameWatchlist rename;
 
-  setUp(() {
-    db = openTestDatabase();
+  setUp(() async {
+    db = await openEmptyTestDatabase();
     repo = DriftWatchlistRepository(db);
     create = CreateWatchlist(repo);
     rename = RenameWatchlist(repo);
   });
 
   tearDown(() => db.close());
+
+  test('a new database starts with the starter watchlist', () async {
+    final seeded = DriftWatchlistRepository(openTestDatabase());
+    final lists = await seeded.getAll();
+    expect(lists.single.name, AppDatabase.starterWatchlistName);
+    expect(lists.single.symbols, AppDatabase.starterSymbols);
+  });
 
   test('creates watchlists and keeps symbols in insertion order', () async {
     final list = (await create('Banks')).valueOrNull!;

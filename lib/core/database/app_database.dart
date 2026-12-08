@@ -21,12 +21,32 @@ class AppDatabase extends _$AppDatabase {
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-        onCreate: (m) async {
-          await m.createAll();
-          await into(wallet).insert(WalletCompanion.insert(id: const Value(1), balancePaise: initialBalancePaise));
-        },
-        beforeOpen: (details) async {
-          await customStatement('PRAGMA foreign_keys = ON');
-        },
-      );
+    onCreate: (m) async {
+      await m.createAll();
+      await into(wallet).insert(WalletCompanion.insert(id: const Value(1), balancePaise: initialBalancePaise));
+      await _seedStarterWatchlist();
+    },
+    beforeOpen: (details) async {
+      await customStatement('PRAGMA foreign_keys = ON');
+    },
+  );
+
+  /// A first launch opens on a populated watchlist rather than an empty one.
+  static const String starterWatchlistName = 'My watchlist';
+  static const List<String> starterSymbols = ['RELIANCE', 'TCS', 'INFY', 'HDFCBANK', 'ICICIBANK'];
+
+  Future<void> _seedStarterWatchlist() async {
+    final id = await into(watchlists).insert(
+      WatchlistsCompanion.insert(
+        name: starterWatchlistName,
+        nameKey: starterWatchlistName.toLowerCase(),
+        createdAt: DateTime.now(),
+      ),
+    );
+    for (final (position, symbol) in starterSymbols.indexed) {
+      await into(
+        watchlistItems,
+      ).insert(WatchlistItemsCompanion.insert(watchlistId: id, symbol: symbol, position: position));
+    }
+  }
 }

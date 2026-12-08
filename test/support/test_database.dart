@@ -7,3 +7,11 @@ AppDatabase openTestDatabase() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   return AppDatabase(NativeDatabase.memory());
 }
+
+/// Like [openTestDatabase], without the starter watchlist, for tests that
+/// count watchlists from zero.
+Future<AppDatabase> openEmptyTestDatabase() async {
+  final db = openTestDatabase();
+  await db.delete(db.watchlists).go();
+  return db;
+}
