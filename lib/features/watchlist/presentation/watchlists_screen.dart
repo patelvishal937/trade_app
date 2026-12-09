@@ -326,7 +326,7 @@ class _DismissibleRow extends ConsumerWidget {
           SnackBar(
             content: Text('Removed $symbol from ${watchlist.name}'),
             persist: false,
-            duration: const Duration(seconds: 4),
+            duration: const Duration(seconds: 6),
             action: SnackBarAction(
               label: 'Undo',
               onPressed: () => controller.restoreSymbol(watchlist.id, symbol, previousOrder),

@@ -54,7 +54,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('remove-INFY')));
     await app.settle(tester);
     expect(await saved(), ['RELIANCE', 'TCS', 'HDFCBANK', 'ICICIBANK']);
-    await tester.pump(const Duration(seconds: 5));
+    await tester.pump(const Duration(seconds: 7));
     await app.settle(tester);
 
     await tester.tap(find.byKey(const ValueKey('delete-watchlist')));
